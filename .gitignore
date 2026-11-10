@@ -1,0 +1,15 @@
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.jpg
+*.png
+out/
+out_v2/
+_work/
+token*
+*token*.json
+*secret*
+*.env
+graphify-out/
+__pycache__/
