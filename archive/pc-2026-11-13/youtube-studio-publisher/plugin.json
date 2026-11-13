@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "anasaitlamine123@gmail.com",
+    "name": "Anas"
+  },
+  "description": "Private local YouTube Studio publishing tools: authenticate to your own channel, inspect uploads, and publish videos or Shorts through the official YouTube Data API, with explicit confirmation.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Connect my YouTube channel to this local publisher and show me the setup steps.",
+          "Prepare my video for YouTube Shorts. Do not upload until I approve.",
+          "Show my recent uploads and their public or private status."
+        ],
+        "developerName": "Anas",
+        "displayName": "YouTube Studio Publisher",
+        "longDescription": "Connect to your own YouTube channel through Google OAuth to preview, upload and manage videos or Shorts using an official API. Requires a local runtime and user-configured OAuth app; not a cloud upload service.",
+        "shortDescription": "Upload and manage Shorts"
+      }
+    }
+  },
+  "name": "youtube-studio-publisher",
+  "version": "0.1.0"
+}
