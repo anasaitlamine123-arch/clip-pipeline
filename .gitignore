@@ -13,3 +13,7 @@ token*
 *.env
 graphify-out/
 __pycache__/
+
+# keep the recorded audio assets
+!audio/**/*.wav
+!audio/**/*.mp3
