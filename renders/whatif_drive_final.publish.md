@@ -1,6 +1,6 @@
 # What If you drove to the Moon? : texte de publication (NON PUBLIÉ)
 
-Fichier : `renders/whatif_drive_final.mp4` (20,4 s). État : en attente d'accord de l'utilisateur. Plan : privé d'abord, « made for kids » oui, public seulement après accord.
+Fichier : `renders/whatif_drive_final.mp4` (19,0 s). État : en attente d'accord de l'utilisateur. Plan : privé d'abord, « made for kids » oui, public seulement après accord.
 
 ## Titres (au choix)
 1. What If You Drove to the Moon? #shorts

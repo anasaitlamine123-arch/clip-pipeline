@@ -133,3 +133,13 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - Narration réordonnée : « 100 km = espace en 1 heure » arrive maintenant au début du trajet, quand l'altitude monte à 100 km. Le décalage signalé avant est corrigé.
 - `engine.py` : sous-titres, espace entre mots augmenté et rebond réduit (le mot actif ne chevauche plus le mot précédent).
 - Contrôle : 12 images clés, aucun chevauchement. Son mesuré, pas écouté.
+
+---
+
+## 2026-11-13 (suite 11) : version plus « watchable » de « drive to the Moon »
+- Caméra qui suit la voiture (zoom 1,4), recul à l'arrivée pour montrer Terre, route et Lune.
+- Lignes de vitesse pendant le trajet, flash à mi-chemin et à l'arrivée, pop-ups de jalons (« 36,000 KM: SATELLITES », « HALFWAY! »), étiquettes EARTH et MOON qui apparaissent seulement quand elles servent.
+- Accroche avec zoom d'entrée. Rythme plus serré : voix plus rapide (TEMPO 1,14), pauses réduites (0,15 à 0,2 s). Durée 20,4 s -> 19,0 s.
+- Fin : « FOLLOW FOR MORE » en dernier plan.
+- Contrôle : 8 images clés, pas de chevauchement. Son mesuré (-19,6 dB moyenne, -3,5 dB crête), pas écouté.
+- Non vérifié : image exacte du pop-up « HALFWAY! ».

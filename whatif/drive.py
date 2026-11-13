@@ -1,6 +1,9 @@
 """What if you could drive to the Moon? (narrated, code-rendered, detailed scene)"""
 import sys, math, random
 from engine import *
+import engine
+
+engine.TEMPO = 1.14  # tighter pace for retention
 
 LINES = [
     "What if you could drive to the Moon?",
@@ -9,7 +12,7 @@ LINES = [
     "And a normal car would burn about twenty seven thousand liters of fuel.",
     "Would you take the road trip?",
 ]
-GAPS = [0.3, 0.3, 0.35, 0.35, 0.4]
+GAPS = [0.15, 0.15, 0.18, 0.18, 0.2]
 
 EARTH = (130, 1180, 200)
 MOON = (830, 640, 135)
@@ -243,6 +246,8 @@ def build():
     SPARK = [(srng.uniform(0, 2 * math.pi), srng.uniform(150, 420), srng.choice([(1, 0.88, 0.15), (1, 1, 1), (0.5, 1, 0.5)]))
              for _ in range(44)]
     hist = []
+    STREAK = [(srng.uniform(0, W), srng.uniform(0, H), srng.uniform(40, 130)) for _ in range(46)]
+    MILES = [(0.093, "36,000 KM: SATELLITES", 40, (0.7, 0.9, 1)), (0.5, "HALFWAY!", 78, (1, 0.88, 0.15))]
 
     def prog(t):
         if t < t0:
@@ -252,15 +257,39 @@ def build():
         r = min(1.0, (t - t_go) / (t_arr - t_go))
         return 0.045 + 0.955 * r, r
 
+    def cross(m):
+        return t_go + m * (t_arr - t_go)
+
+    def cam(t, x, y):
+        if t < T[1]:  # hook: close on Earth
+            z, tx, ty = lerp(1.7, 1.4, ease((t - T[0]) / (T[1] - T[0]))), EARTH[0] + 150, EARTH[1] - 120
+        else:
+            z, tx, ty = 1.4, x, y
+        if t > t_arr:  # pull back to show Earth, road and Moon
+            k = ease((t - t_arr) / 1.2)
+            z, tx, ty = lerp(1.4, 1.0, k), lerp(x, W / 2, k), lerp(y, H / 2, k)
+        hx, hy = W / 2 / z, H / 2 / z
+        return z, min(max(tx, hx), W - hx), min(max(ty, hy), H - hy)
+
     def draw(c, t, tot):
+        pp, pr = prog(t)
+        x, y = lerp(A[0], B[0], pp), lerp(A[1], B[1], pp)
+        z, camx, camy = cam(t, x, y)
+        c.save()
+        c.translate(W / 2, H / 2)
+        c.scale(z, z)
+        c.translate(-camx, -camy)
         c.set_source_surface(static, 0, 0)
         c.paint()
-        for (x, y, r, ph) in TWINK:
+        for (sx, sy, sr, ph) in TWINK:
             c.set_source_rgba(1, 1, 1, 0.5 + 0.5 * math.sin(t * 2.2 + ph))
-            c.arc(x, y, r, 0, 2 * math.pi)
+            c.arc(sx, sy, sr, 0, 2 * math.pi)
             c.fill()
-        text(c, "EARTH", EARTH[0] + 40, 940, 44, fill=(0.7, 0.9, 1), sw=7)
-        text(c, "MOON", MOON[0], 835, 44, fill=(0.9, 0.9, 1), sw=7)
+        ea, ma = 1 - ease((t - t_go) / 0.5), ease((t - t_arr + 0.5) / 0.5)
+        if ea > 0:
+            text(c, "EARTH", EARTH[0] + 40, 940, 44, fill=(0.7, 0.9, 1), sw=7, alpha=ea)
+        if ma > 0:
+            text(c, "MOON", MOON[0], 835, 44, fill=(0.9, 0.9, 1), sw=7, alpha=ma)
         # road
         cs = [(0.3, 0.8, 1, 0.12, 74), (0.06, 0.06, 0.14, 0.6, 46)]
         for (r_, g_, b_, a_, w_) in cs:
@@ -286,19 +315,44 @@ def build():
         c.stroke()
         c.set_dash([])
         # car and exhaust trail
-        pp, pr = prog(t)
-        x, y = lerp(A[0], B[0], pp), lerp(A[1], B[1], pp)
         hist.append((x, y))
         for i, (hx, hy) in enumerate(hist[-16:]):
             c.set_source_rgba(1, 0.6, 0.2, (i + 1) / 16 * 0.35)
             c.arc(hx, hy, 4 + 6 * i / 16, 0, 2 * math.pi)
             c.fill()
         draw_car(c, x, y, t)
+        for m, lab, sz, col in MILES:  # milestone pop-ups next to the car
+            age = t - cross(m)
+            if 0 <= age < 1.5:
+                al = ease(age / 0.2) * (1 - ease((age - 1.0) / 0.5))
+                text(c, lab, x + 150, y - 110, sz, fill=col, sw=10, alpha=al)
+        c.restore()
+        if t_go <= t <= t_arr + 0.4:  # speed streaks
+            fade = 1.0 if t < t_arr else max(0.0, 1 - (t - t_arr) / 0.4)
+            ddx, ddy = -math.cos(ANG), -math.sin(ANG)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.set_line_width(3)
+            for i, (qx, qy, ln) in enumerate(STREAK):
+                px, py = (qx + ddx * t * 900) % W, (qy + ddy * t * 900) % H
+                c.set_source_rgba(1, 1, 1, 0.28 * fade)
+                c.move_to(px, py)
+                c.line_to(px - ddx * ln, py - ddy * ln)
+                c.stroke()
+        if abs(t - cross(0.5)) < 0.2 or 0 <= t - t_arr < 0.25:  # flash on halfway and on arrival
+            base = cross(0.5) if abs(t - cross(0.5)) < 0.2 else t_arr
+            c.set_source_rgba(1, 1, 1, 0.35 * max(0.0, 1 - abs(t - base) / 0.2))
+            c.paint()
         top_chip(c)
         if t < T[1]:
             a = 1 - ease((t - T[0] - 0.8) / 0.4)
+            s = 1.25 - 0.25 * ease(t / 0.25)
+            c.save()
+            c.translate(540, 355)
+            c.scale(s, s)
+            c.translate(-540, -355)
             text(c, "DRIVE TO", 540, 290, 118, alpha=a, sw=18)
             text(c, "THE MOON?", 540, 420, 150, fill=(1, 0.88, 0.15), alpha=a, sw=20)
+            c.restore()
         else:
             a = ease((t - T[1]) / 0.4)
             c.save()
@@ -347,6 +401,8 @@ def build():
                     c.arc(MOON[0] + d * math.cos(ang), MOON[1] + d * math.sin(ang), 5, 0, 2 * math.pi)
                     c.fill()
         draw_caption(c, chunks, t, y=1480)
+        if t > tot - 2.2:
+            text(c, "FOLLOW FOR MORE", 540, 1690, 64, fill=(1, 0.88, 0.15), sw=10, alpha=ease((t - tot + 2.2) / 0.3))
         c.set_source_rgba(1, 1, 1, 0.9)
         c.rectangle(0, 0, W * t / tot, 10)
         c.fill()
@@ -359,6 +415,9 @@ def build():
           ("impact-heavy-hard", t_arr, 0.8),
           ("tone-ding-high", t_arr, 0.5),
           ("shimmer-medium-bright", t_arr + 0.1, 0.6),
+          ("pop-large-in", cross(0.093), 0.45),
+          ("whoosh-fast-hard", cross(0.5), 0.55),
+          ("pop-large-in", cross(0.5) + 0.05, 0.5),
           ("sting-minimal-short", total - 1.9, 0.7)]
     tk = t_go + 0.4
     while tk < t_arr - 4:
