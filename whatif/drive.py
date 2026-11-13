@@ -7,12 +7,13 @@ engine.TEMPO = 1.14  # tighter pace for retention
 
 LINES = [
     "What if you could drive to the Moon?",
-    "Driving at one hundred kilometers per hour, you would reach space in just one hour.",
-    "But the Moon is far. The trip takes one hundred sixty days, nonstop, without a single red light.",
-    "And a normal car would burn about twenty seven thousand liters of fuel.",
-    "Would you take the road trip?",
+    "At one hundred kilometers per hour, you reach space in just one hour.",
+    "But the Moon is far. It takes one hundred sixty days, nonstop.",
+    "Your wheels would spin almost two hundred million times.",
+    "And you would burn twenty seven thousand liters of fuel.",
+    "Would you do it? You still have to drive back.",
 ]
-GAPS = [0.15, 0.15, 0.18, 0.18, 0.2]
+GAPS = [0.12, 0.12, 0.15, 0.15, 0.15, 0.2]
 
 EARTH = (130, 1180, 200)
 MOON = (830, 640, 135)
@@ -239,7 +240,7 @@ def build():
     chunks = []
     for ww in WORDS:
         chunks += chunk_words(ww)
-    t0, t_go, t_arr = T[1], T[2], T[4] - 0.3
+    t0, t_go, t_arr = T[1], T[2], T[5] - 0.3
     static = make_static()
     srng = random.Random(21)
     TWINK = [(srng.uniform(0, W), srng.uniform(0, H), srng.uniform(1.2, 2.6), srng.uniform(0, 6)) for _ in range(70)]
@@ -247,7 +248,7 @@ def build():
              for _ in range(44)]
     hist = []
     STREAK = [(srng.uniform(0, W), srng.uniform(0, H), srng.uniform(40, 130)) for _ in range(46)]
-    MILES = [(0.093, "36,000 KM: SATELLITES", 40, (0.7, 0.9, 1)), (0.5, "HALFWAY!", 78, (1, 0.88, 0.15))]
+    MILES = [(0.093, "36,000 KM: SATELLITES", 50, (0.7, 0.9, 1)), (0.5, "HALFWAY!", 96, (1, 0.88, 0.15))]
 
     def prog(t):
         if t < t0:
@@ -260,11 +261,18 @@ def build():
     def cross(m):
         return t_go + m * (t_arr - t_go)
 
+    MODES = ["close", "follow", "wide", "moon"]
+    CUT = 1.6
+
     def cam(t, x, y):
         if t < T[1]:  # hook: close on Earth
             z, tx, ty = lerp(1.7, 1.4, ease((t - T[0]) / (T[1] - T[0]))), EARTH[0] + 150, EARTH[1] - 120
-        else:
-            z, tx, ty = 1.4, x, y
+        else:  # hard cuts every CUT seconds, slow push-in inside each shot
+            i = int((t - T[1]) / CUT)
+            drift = 1 + 0.06 * min(1.0, (t - T[1] - i * CUT) / CUT)
+            z, tx, ty = {"close": (2.2, x, y), "follow": (1.4, x, y), "wide": (1.0, W / 2, H / 2),
+                         "moon": (1.7, MOON[0] - 80, MOON[1] + 120)}[MODES[i % 4]]
+            z *= drift
         if t > t_arr:  # pull back to show Earth, road and Moon
             k = ease((t - t_arr) / 1.2)
             z, tx, ty = lerp(1.4, 1.0, k), lerp(x, W / 2, k), lerp(y, H / 2, k)
@@ -275,8 +283,10 @@ def build():
         pp, pr = prog(t)
         x, y = lerp(A[0], B[0], pp), lerp(A[1], B[1], pp)
         z, camx, camy = cam(t, x, y)
+        ag = (t - T[1]) % CUT if t >= T[1] else 9.0
+        sh = 7 * (1 - ag / 0.12) if (t - T[1] >= CUT and ag < 0.12) else 0.0
         c.save()
-        c.translate(W / 2, H / 2)
+        c.translate(W / 2 + sh * math.sin(t * 90), H / 2 + sh * math.cos(t * 70))
         c.scale(z, z)
         c.translate(-camx, -camy)
         c.set_source_surface(static, 0, 0)
@@ -321,12 +331,12 @@ def build():
             c.arc(hx, hy, 4 + 6 * i / 16, 0, 2 * math.pi)
             c.fill()
         draw_car(c, x, y, t)
-        for m, lab, sz, col in MILES:  # milestone pop-ups next to the car
+        c.restore()
+        for m, lab, sz, col in MILES:  # milestone pop-ups, centred on screen
             age = t - cross(m)
             if 0 <= age < 1.5:
                 al = ease(age / 0.2) * (1 - ease((age - 1.0) / 0.5))
-                text(c, lab, x + 150, y - 110, sz, fill=col, sw=10, alpha=al)
-        c.restore()
+                text(c, lab, 540, 900, sz, fill=col, sw=12, alpha=al)
         if t_go <= t <= t_arr + 0.4:  # speed streaks
             fade = 1.0 if t < t_arr else max(0.0, 1 - (t - t_arr) / 0.4)
             ddx, ddy = -math.cos(ANG), -math.sin(ANG)
@@ -341,6 +351,9 @@ def build():
         if abs(t - cross(0.5)) < 0.2 or 0 <= t - t_arr < 0.25:  # flash on halfway and on arrival
             base = cross(0.5) if abs(t - cross(0.5)) < 0.2 else t_arr
             c.set_source_rgba(1, 1, 1, 0.35 * max(0.0, 1 - abs(t - base) / 0.2))
+            c.paint()
+        if t - T[1] >= CUT and ag < 0.1 and t < t_arr:  # white flash on every cut
+            c.set_source_rgba(1, 1, 1, 0.28 * (1 - ag / 0.1))
             c.paint()
         top_chip(c)
         if t < T[1]:
@@ -391,6 +404,17 @@ def build():
                 ca = ease((t - T[1] - 0.6 * D[1]) / 0.3)
                 text(c, "100 KM = SPACE", 390, 620, 66, fill=(1, 0.88, 0.15), sw=11, alpha=ca)
                 text(c, "IN JUST 1 HOUR", 390, 690, 50, fill=(1, 1, 1), sw=8, alpha=ca)
+            for ti, l1, l2 in ((T[3] + 0.5 * D[3], "190 MILLION", "WHEEL TURNS"), (T[4] + 0.55 * D[4], "540 GAS STOPS", "WITH A 50 L TANK")):
+                ag2 = t - ti
+                if 0 <= ag2 < 1.8:
+                    al = ease(ag2 / 0.15) * (1 - ease((ag2 - 1.4) / 0.4))
+                    pop = 1 + 0.25 * max(0.0, 1 - ag2 / 0.2)
+                    c.save()
+                    c.translate(540, 700)
+                    c.scale(pop, pop)
+                    text(c, l1, 0, -20, 84, fill=(1, 0.88, 0.15), sw=13, alpha=al)
+                    text(c, l2, 0, 55, 52, fill=(1, 1, 1), sw=9, alpha=al)
+                    c.restore()
             if t >= t_arr:
                 ta = t - t_arr
                 text(c, "ARRIVED!", 390, 670, 110, fill=(0.5, 1, 0.5), sw=14, alpha=ease(ta / 0.3))
@@ -402,7 +426,7 @@ def build():
                     c.fill()
         draw_caption(c, chunks, t, y=1480)
         if t > tot - 2.2:
-            text(c, "FOLLOW FOR MORE", 540, 1690, 64, fill=(1, 0.88, 0.15), sw=10, alpha=ease((t - tot + 2.2) / 0.3))
+            text(c, "+160 DAYS TO DRIVE BACK", 540, 1690, 58, fill=(1, 0.5, 0.25), sw=10, alpha=ease((t - tot + 2.2) / 0.3))
         c.set_source_rgba(1, 1, 1, 0.9)
         c.rectangle(0, 0, W * t / tot, 10)
         c.fill()
@@ -418,7 +442,11 @@ def build():
           ("pop-large-in", cross(0.093), 0.45),
           ("whoosh-fast-hard", cross(0.5), 0.55),
           ("pop-large-in", cross(0.5) + 0.05, 0.5),
+          ("pop-large-in", T[3] + 0.5 * D[3], 0.5),
+          ("pop-large-in", T[4] + 0.55 * D[4], 0.5),
           ("sting-minimal-short", total - 1.9, 0.7)]
+    for i in range(1, int((t_arr - T[1]) / CUT) + 1):
+        ev.append(("whoosh-fast-hard" if i % 2 else "pop-large-in", T[1] + i * CUT, 0.3))
     tk = t_go + 0.4
     while tk < t_arr - 4:
         ev.append(("time-clock", tk, 0.15))

@@ -143,3 +143,12 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - Fin : « FOLLOW FOR MORE » en dernier plan.
 - Contrôle : 8 images clés, pas de chevauchement. Son mesuré (-19,6 dB moyenne, -3,5 dB crête), pas écouté.
 - Non vérifié : image exacte du pop-up « HALFWAY! ».
+
+---
+
+## 2026-11-13 (suite 12) : version « addictive » de « drive to the Moon »
+- Montage en coupes dures toutes les 1,6 s (plan serré sur la voiture, suivi, plan large, vue de la Lune), poussée lente dans chaque plan, flash blanc et tremblement à chaque coupe, whoosh ou pop à chaque coupe.
+- Chiffres qui claquent au centre de l'écran, calés sur la voix : « 36,000 KM: SATELLITES », « HALFWAY! », « 190 MILLION WHEEL TURNS », « 540 GAS STOPS ».
+- Narration resserrée en 6 phrases, avec une fin qui relance (« You still have to drive back »), et « +160 DAYS TO DRIVE BACK » en dernier plan.
+- 19,7 s, son mesuré -19,4 dB moyenne, -3,4 dB crête, pas écouté. Hypothèses des chiffres notées dans `renders/whatif_drive_final.publish.md`.
+- Limite : pas d'image du pop-up « 540 GAS STOPS ».
