@@ -115,3 +115,13 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - Commit `87a6299` puis correction du `.gitignore`.
 - **Non supprimé** : copies locales (`Videos\UNOCLIPS_code`, `youtube-studio-publisher`), en attente de confirmation de l'utilisateur.
 - Le clone local `clip-pipeline` et la jonction `~/.claude/skills` sont nécessaires au fonctionnement des skills.
+
+---
+
+## 2026-11-13 (suite 9) : vidéo « What If you drove to the Moon? »
+- Scénario dans la session (Sonnet 5.5), scène `whatif/drive.py`, rendu complet en 57 s (nouvelles phrases de voix à télécharger).
+- 22,4 s, moyenne -19,7 dB, crête -3,2 dB. Contrôle des images clés (2, 6, 11, 16, 12,5, 14, 20, 21,5 s) : aucun chevauchement.
+- Ranger : `renders/whatif_drive_final.mp4` et `renders/whatif_drive_final.publish.md` (titres et description). Rien publié.
+- Faits vérifiés : 384 400 km, 160 jours à 100 km/h, 1 h pour 100 km, environ 26 900 L à 7 L/100 km.
+- Pas d'agents lancés (coût plus élevé pour une vidéo de 22 s). Équipe et router appliqués en ligne : contrôle et texte faits par moi.
+- Limite : le texte « 100 KM = SPACE » s'affiche au jour 95.
