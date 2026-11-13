@@ -140,6 +140,77 @@ def draw_caption(c, chunks, t, y=1390, size=104):
             break
 
 
+def phrase_chunks(words, max_words=5, max_chars=24):
+    """Group one line's words into small meaning units (2-5 words), breaking after punctuation."""
+    out, cur = [], []
+    for w in words:
+        if cur and (len(cur) + 1 > max_words or sum(len(x[0]) + 1 for x in cur + [w]) > max_chars):
+            out.append(cur)
+            cur = []
+        cur.append(w)
+        end = w[0][-1]
+        if end in ".?!" or (end in ",:;" and len(cur) >= 2):
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    if len(out) > 1 and len(out[-1]) == 1:  # no lonely last word
+        merged = out[-2] + out[-1]
+        if len(merged) <= max_words + 1 and sum(len(x[0]) + 1 for x in merged) <= max_chars + 6:
+            out[-2:] = [merged]
+    return out
+
+
+def draw_caption2(c, chunks, t, hi=(), y=1390, size=88, max_w=800, cx=520):
+    """White text, dark outline, key words (in `hi`, lower-case, no punctuation) in yellow.
+    The whole unit appears at once; the key word gets a short accent."""
+    cur = None
+    for ch in chunks:
+        if ch[0][1] - 0.02 <= t <= ch[-1][2] + 0.12:
+            cur = ch
+    if cur is None:
+        return
+    c.save()
+    c.select_font_face("Impact")
+    c.set_font_size(size)
+    widths = [c.text_extents(w[0].upper()).x_advance for w in cur]
+    c.restore()
+    space = size * 0.36
+    tot = sum(widths) + space * (len(cur) - 1)
+    sc = min(1.0, max_w / tot)
+    appear = min(1.0, (t - (cur[0][1] - 0.02)) / 0.08)
+    x = cx - tot * sc / 2
+    for w, wd in zip(cur, widths):
+        key = w[0].lower().strip(".,?!:;'\"")
+        is_hi = key in hi
+        age = t - w[1]
+        pop = 1.0
+        if is_hi and 0 <= age < 0.16:
+            pop = 1 + 0.14 * math.sin(age / 0.16 * math.pi)
+        c.save()
+        c.translate(x + wd * sc / 2, y)
+        s = sc * pop * (0.94 + 0.06 * appear)
+        c.scale(s, s)
+        text(c, w[0].upper(), 0, 0, size, fill=(1, 0.88, 0.15) if is_hi else (1, 1, 1),
+             stroke=(0.05, 0.03, 0.1), sw=size * 0.14, alpha=appear)
+        c.restore()
+        x += (wd + space) * sc
+
+
+def master(src, dst, I=-15.0, TP=-1.2, LRA=9.0):
+    """Gentle compression + two-pass loudness normalisation (not an official platform requirement)."""
+    import json, re
+    pre = "acompressor=threshold=0.125:ratio=3:attack=8:release=140:makeup=2"
+    base = f"loudnorm=I={I}:TP={TP}:LRA={LRA}"
+    r = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", src, "-af", f"{pre},{base}:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True, check=True)
+    m = json.loads(re.findall(r"\{.*?\}", r.stderr, re.S)[-1])
+    af = (f"{pre},{base}:measured_I={m['input_i']}:measured_LRA={m['input_lra']}:measured_TP={m['input_tp']}"
+          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", src, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", dst],
+                   check=True)
+
+
 def text_(c, s, x, y, size, fill):
     text(c, s, x, y, size, fill=fill, stroke=(0, 0, 0), sw=size * 0.14)
 

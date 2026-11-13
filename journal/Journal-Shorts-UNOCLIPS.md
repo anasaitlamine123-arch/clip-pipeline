@@ -160,3 +160,12 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - Nouveau `whatif/drive_milestones.py` (44,4 s) : étapes avion 11 km, espace 100 km, station 400 km, GPS 20 200 km, mi-chemin, Lune ; route en échelle log ; retournement « aim where the Moon will be » ; « +160 DAYS TO DRIVE BACK ».
 - Correction après contrôle d'images : noms sur la route retirés (chevauchaient les cartes).
 - Son mesuré -19,8 dB moyenne, -1,5 dB crête, pas écouté.
+
+---
+
+## 2026-11-13 (suite 14) : version améliorée « drive to the Moon » (36,3 s)
+- Réécrit `whatif/drive_milestones.py` : narration reprise de la proposition (10 phrases, voix à allure naturelle), accroche (voiture qui démarre, Lune visible, « DRIVE TO THE MOON? », « imaginary road, 100 km/h, no stops »), mise en scène par étape (avion qui passe, sortie d'atmosphère + ligne des 100 km, station spatiale, changement d'échelle vers la vraie échelle linéaire, barre 5 %, calendrier, gros plan à l'arrivée, « 160 DAYS. NONSTOP. », demi-tour, « NOW DRIVE BACK. », voiture qui revient au point de départ pour boucler).
+- Tableau retiré : un petit compteur et un grand chiffre par étape ; carburant et roues supprimés ; « OF 160 » supprimé ; flash adouci (12 %).
+- `engine.py` : `phrase_chunks`, `draw_caption2` (2 à 5 mots, mots clés jaunes), `master` (compression légère + loudnorm en deux passes).
+- Son : -20,8 -> -15,0 LUFS, crête vraie -1,1 dBTP. Audio mesuré, non écouté.
+- Ajouté `RENDU.md` (workflow de la commande « rendu »), `journal/sujets-realises.md`, mémoire `rendu-keyword-workflow`.

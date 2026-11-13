@@ -1,126 +1,179 @@
-"""What if you drove to the Moon? v2: milestone gags ("NEXT: X ... passed it"), inspired by a
-popular What-If TikTok (live HUD counter, NEXT card, verdict stamp each time, twist ending)."""
-import sys, math, random
+"""What if you drove to the Moon? v2 improved (35-40 s). Fictional model, stated on screen:
+imaginary road, 100 km/h, no stops, trip rounded to 384,400 km => ~160 days.
+Every counter comes from one function, km_at(t). Heights: airliners ~11 km, Karman line 100 km,
+ISS ~400 km, GPS ~20,200 km (altitudes; the trip length is the Earth-Moon centre distance, rounded).
+Run:  python drive_milestones.py [--dry] [--frames 0.2,5.0,...]"""
+import sys, math, random, subprocess
 from engine import *
 import engine
-from drive import (EARTH, MOON, A, B, ANG, KM, ease, lerp, make_static, pill, panel, draw_car)
+from drive import EARTH, MOON, A, B, ANG, KM, ease, lerp, make_static, panel, draw_car
 
-engine.TEMPO = 1.12
-
+engine.TEMPO = 1.0  # natural pace
+SPEED = 100.0  # km/h, fictional constant speed
 LINES = [
-    "What if you could drive to the Moon?",
-    "Next stop: a jet plane, eleven kilometers up. Six minutes. Passed it.",
-    "Next: space itself, one hundred kilometers. One hour. You made it!",
-    "Next: the space station, four hundred kilometers. Four hours. Passed it.",
-    "Next: GPS satellites, twenty thousand kilometers. Eight days. Still far.",
-    "Halfway is day eighty. Your wheels have spun a hundred million times.",
-    "Day one hundred sixty. You arrive, after burning twenty seven thousand liters of fuel.",
-    "But the Moon keeps moving, so you must aim where it will be.",
-    "And now, you still have to drive back.",
+    "On an imaginary road, how long would it take to drive to the Moon?",
+    "At a hundred kilometers an hour, you'd pass airliners in about seven minutes.",
+    "Space: one hour.",
+    "The space station's height: four hours.",
+    "Sounds quick?",
+    "Eight days later, you've only reached GPS satellites.",
+    "About five percent of the trip.",
+    "Finally, after roughly a hundred and sixty days without stopping, you reach the Moon.",
+    "And now...",
+    "you have to drive back.",
 ]
-GAPS = [0.12, 0.1, 0.1, 0.1, 0.1, 0.12, 0.12, 0.15, 0.2]
-# (line, km, name, detail, verdict, verdict colour, icon)
-MS = [
-    (1, 11, "JET PLANE", "11 KM  -  6 MIN", "PASSED IT", (0.5, 1, 0.5), "plane"),
-    (2, 100, "SPACE", "100 KM  -  1 HOUR", "YOU MADE IT!", (1, 0.88, 0.15), None),
-    (3, 400, "SPACE STATION", "400 KM  -  4 HOURS", "PASSED IT", (0.5, 1, 0.5), "iss"),
-    (4, 20200, "GPS SATELLITES", "20,200 KM  -  8 DAYS", "STILL FAR", (1, 0.5, 0.25), "iss"),
-    (5, 192200, "HALFWAY", "192,200 KM  -  DAY 80", "HALFWAY!", (1, 0.88, 0.15), None),
-    (6, 384400, "THE MOON", "384,400 KM  -  DAY 160", "ARRIVED!", (0.5, 1, 0.5), None),
-]
+GAPS = [0.35, 0.25, 0.3, 0.45, 0.7, 0.2, 0.5, 1.6, 0.6, 0.1]
+HI = {"seven", "space", "one", "four", "quick", "eight", "gps", "five", "sixty", "moon", "back"}
 LK = math.log10(KM + 1)
+YEL, WHT, BLU = (1, 0.88, 0.15), (1, 1, 1), (0.7, 0.9, 1)
 
 
-def lp(km):  # visual road position: log scale so every milestone is visible
+def lp(km):  # illustrative road position for the zoomed-in stages (log scale)
     return math.log10(km + 1) / LK
+
+
+def hours(km):
+    return km / SPEED
+
+
+def clock_label(km):  # discreet counter text, derived from km only
+    h = hours(km)
+    if h < 1:
+        return f"{int(round(h * 60))} MIN"
+    if h < 48:
+        return f"{int(round(h))} HR"
+    return f"DAY {int(round(h / 24))}"
 
 
 def draw_icon(c, kind, x, y, s):
     c.save()
     c.translate(x, y)
     c.scale(s, s)
-    c.set_source_rgb(0.9, 0.93, 1)
+    c.set_source_rgb(0.92, 0.95, 1)
     if kind == "plane":
-        c.move_to(-60, 0)
-        c.curve_to(-60, -10, 50, -10, 70, 0)
-        c.curve_to(50, 10, -60, 10, -60, 0)
+        c.scale(-1, 1)  # nose to the left: it flies right to left
+        c.move_to(-70, 0)
+        c.curve_to(-70, -11, 55, -11, 80, 0)
+        c.curve_to(55, 11, -70, 11, -70, 0)
         c.fill()
-        c.move_to(-10, 0)
-        c.line_to(-40, -45)
-        c.line_to(-20, -45)
-        c.line_to(20, 0)
-        c.fill()
-        c.move_to(-10, 0)
-        c.line_to(-40, 45)
-        c.line_to(-20, 45)
-        c.line_to(20, 0)
+        for sgn in (-1, 1):
+            c.move_to(-10, 0)
+            c.line_to(-45, sgn * 52)
+            c.line_to(-22, sgn * 52)
+            c.line_to(25, 0)
+            c.fill()
+        c.move_to(-62, 0)
+        c.line_to(-80, -24)
+        c.line_to(-68, -24)
+        c.line_to(-45, 0)
         c.fill()
     else:  # station / satellite
-        c.rectangle(-18, -14, 36, 28)
+        c.rectangle(-20, -15, 40, 30)
         c.fill()
         c.set_source_rgb(0.25, 0.55, 1)
-        for sx in (-78, 28):
-            c.rectangle(sx, -22, 50, 44)
+        for sx in (-92, 32):
+            c.rectangle(sx, -26, 60, 52)
             c.fill()
-        c.set_source_rgb(0.9, 0.93, 1)
-        c.set_line_width(4)
-        c.move_to(-28, 0)
-        c.line_to(-18, 0)
-        c.move_to(18, 0)
-        c.line_to(28, 0)
+        c.set_source_rgb(0.92, 0.95, 1)
+        c.set_line_width(5)
+        c.move_to(-32, 0)
+        c.line_to(-20, 0)
+        c.move_to(20, 0)
+        c.line_to(32, 0)
         c.stroke()
     c.restore()
 
 
 def build():
-    voice, T, D, WORDS, total = build_voice(LINES, GAPS)
+    voice, T, D, WORDS, total = build_voice(LINES, GAPS, start=0.6)
+    total += 1.0  # longer return ride, so the ending can loop into the start
     chunks = []
     for ww in WORDS:
-        chunks += chunk_words(ww)
-    tm = {m[0]: T[m[0]] + 0.75 * D[m[0]] for m in MS}  # moment each milestone is reached
-    t0, t_arr = T[1], tm[6]
-    kf = [(t0, 0.0)] + [(tm[m[0]], lp(m[1])) for m in MS]
+        chunks += phrase_chunks(ww)
+
+    def wt(i, key):  # start time of a word in line i
+        for w, t0, _ in WORDS[i]:
+            if w.lower().strip(".,?!:;'\"") == key:
+                return t0
+        return T[i]
+
+    tm1, tm2, tm3 = T[1] + 0.85 * D[1], T[2] + 0.8 * D[2], T[3] + 0.85 * D[3]
+    tm5 = T[5] + 0.9 * D[5]
+    arr = T[7] + D[7] - 0.1
+    t_flip = T[8] + D[8] + 0.02
+    t_ret1 = total - 0.45
+    KF = [(0.0, 0.2), (T[1], 0.6), (tm1, 11.0), (tm2, 100.0), (tm3, 400.0), (T[4] + D[4], 2500.0),
+          (tm5, 20200.0), (T[7], 20400.0), (arr, float(KM))]
+
+    def km_at(t):  # the single source for every counter and the car position
+        if t >= arr:
+            if t < T[9]:
+                return float(KM)
+            return lerp(KM, 0.2, ease((t - T[9]) / (t_ret1 - T[9])))
+        for (ta, ka), (tb, kb) in zip(KF, KF[1:]):
+            if t < tb:
+                return lerp(ka, kb, (t - ta) / (tb - ta))
+        return float(KM)
+
+    def pos(t):  # 0..1 along the road: log scale while zoomed in, true linear after the scale change
+        km = km_at(t)
+        k = ease((t - T[4]) / 0.6)
+        return lerp(lp(km), km / KM, k)
+
     static = make_static()
     srng = random.Random(21)
     TWINK = [(srng.uniform(0, W), srng.uniform(0, H), srng.uniform(1.2, 2.6), srng.uniform(0, 6)) for _ in range(70)]
-    SPARK = [(srng.uniform(0, 2 * math.pi), srng.uniform(150, 420), srng.choice([(1, 0.88, 0.15), (1, 1, 1), (0.5, 1, 0.5)]))
-             for _ in range(44)]
+    SPARK = [(srng.uniform(0, 2 * math.pi), srng.uniform(150, 420), srng.choice([YEL, WHT, (0.5, 1, 0.5)])) for _ in range(40)]
     STREAK = [(srng.uniform(0, W), srng.uniform(0, H), srng.uniform(40, 130)) for _ in range(46)]
     hist = []
+    HOOK = (520, 900)
+    CAMK = [(0.0, 1.1, HOOK), (T[1] - 0.2, 1.1, HOOK), (T[1] + 0.7, 2.0, "car"), (T[2], 2.0, "car"),
+            (tm2 + 0.5, 1.35, "car"), (T[3], 1.45, "car"), (tm3 + 0.3, 1.7, "car"), (T[4], 1.7, "car"),
+            (T[4] + 0.6, 1.0, (540, 900)), (T[7], 1.0, (540, 900)), (arr - 1.0, 1.15, (540, 900)),
+            (arr - 0.1, 2.0, "car"), (arr + 1.0, 1.25, (600, 880)), (T[8] + D[8], 1.25, (600, 880)),
+            (T[9], 1.7, "car"), (T[9] + 1.2, 1.4, "car"), (total - 0.7, 1.1, HOOK), (total + 1, 1.1, HOOK)]
 
-    def pos(t):  # road position 0..1 (log scale)
-        if t <= kf[0][0]:
-            return 0.0
-        for (ta, la), (tb, lb) in zip(kf, kf[1:]):
+    def cam(t, car):
+        for (ta, za, pa), (tb, zb, pb) in zip(CAMK, CAMK[1:]):
             if t < tb:
-                return lerp(la, lb, (t - ta) / (tb - ta))
-        return 1.0
+                k = ease((t - ta) / (tb - ta))
+                a = car if pa == "car" else pa
+                b = car if pb == "car" else pb
+                z = lerp(za, zb, k)
+                tx, ty = lerp(a[0], b[0], k), lerp(a[1], b[1], k)
+                hx, hy = W / 2 / z, H / 2 / z
+                return z, min(max(tx, hx), W - hx), min(max(ty, hy), H - hy)
+        return 1.1, HOOK[0], HOOK[1]
 
-    MODES = ["close", "follow", "wide", "moon"]
-    CUT = 1.5
+    def shake(t):
+        s = 0.0
+        if t < 0.5:
+            s = 6 * (1 - t / 0.5)
+        if 0 <= t - arr < 0.3:
+            s = max(s, 9 * (1 - (t - arr) / 0.3))
+        if 0 <= t - t_flip < 0.25:
+            s = max(s, 4 * (1 - (t - t_flip) / 0.25))
+        return s
 
-    def cam(t, x, y):
-        if t < T[1]:
-            z, tx, ty = lerp(1.7, 1.4, ease((t - T[0]) / (T[1] - T[0]))), EARTH[0] + 150, EARTH[1] - 120
-        else:
-            i = int((t - T[1]) / CUT)
-            drift = 1 + 0.06 * min(1.0, (t - T[1] - i * CUT) / CUT)
-            z, tx, ty = {"close": (2.2, x, y), "follow": (1.4, x, y), "wide": (1.0, W / 2, H / 2),
-                         "moon": (1.7, MOON[0] - 80, MOON[1] + 120)}[MODES[i % 4]]
-            z *= drift
-        if t > t_arr:
-            k = ease((t - t_arr) / 1.2)
-            z, tx, ty = lerp(1.4, 1.0, k), lerp(x, W / 2, k), lerp(y, H / 2, k)
-        hx, hy = W / 2 / z, H / 2 / z
-        return z, min(max(tx, hx), W - hx), min(max(ty, hy), H - hy)
+    def big(c, t, t0, t1, top, top_size, main, main_size, y, top_col=WHT, main_col=YEL):
+        if not (t0 <= t < t1):
+            return
+        a = ease((t - t0) / 0.1) * (1 - ease((t - (t1 - 0.25)) / 0.25))
+        pop = 1 + 0.2 * max(0.0, 1 - (t - t0) / 0.18)
+        c.save()
+        c.translate(520, y)
+        c.scale(pop, pop)
+        if top:
+            text(c, top, 0, -main_size * 0.95, top_size, fill=top_col, sw=top_size * 0.16, alpha=a)
+        text(c, main, 0, 0, main_size, fill=main_col, sw=main_size * 0.14, alpha=a)
+        c.restore()
 
     def draw(c, t, tot):
+        km = km_at(t)
         pp = pos(t)
-        km = 10 ** (pp * LK) - 1 if pp > 0 else 0.0
         x, y = lerp(A[0], B[0], pp), lerp(A[1], B[1], pp)
-        z, camx, camy = cam(t, x, y)
-        ag = (t - T[1]) % CUT if t >= T[1] else 9.0
-        sh = 7 * (1 - ag / 0.12) if (t - T[1] >= CUT and ag < 0.12) else 0.0
+        z, camx, camy = cam(t, (x, y))
+        sh = shake(t)
         c.save()
         c.translate(W / 2 + sh * math.sin(t * 90), H / 2 + sh * math.cos(t * 70))
         c.scale(z, z)
@@ -131,9 +184,9 @@ def build():
             c.set_source_rgba(1, 1, 1, 0.5 + 0.5 * math.sin(t * 2.2 + ph))
             c.arc(sx, sy, sr, 0, 2 * math.pi)
             c.fill()
-        ea, ma = 1 - ease((t - T[1]) / 0.5), ease((t - t_arr + 0.5) / 0.5)
-        if ea > 0:
-            text(c, "EARTH", EARTH[0] + 40, 940, 44, fill=(0.7, 0.9, 1), sw=7, alpha=ea)
+        if t < T[1] + 0.5:
+            text(c, "EARTH", EARTH[0] + 40, 940, 44, fill=BLU, sw=7, alpha=1 - ease((t - T[1]) / 0.5))
+        ma = ease((t - arr + 0.5) / 0.5) * (1 - ease((t - T[9]) / 0.4))
         if ma > 0:
             text(c, "MOON", MOON[0], 835, 44, fill=(0.9, 0.9, 1), sw=7, alpha=ma)
         for (r_, g_, b_, a_, w_) in [(0.3, 0.8, 1, 0.12, 74), (0.06, 0.06, 0.14, 0.6, 46)]:
@@ -158,154 +211,195 @@ def build():
         c.line_to(*B)
         c.stroke()
         c.set_dash([])
-        for k_, (li, mkm, name, _d, _v, _col, _ic) in enumerate(MS[:-1]):  # milestone flags on the road
-            mx, my = lerp(A[0], B[0], lp(mkm)), lerp(A[1], B[1], lp(mkm))
-            reached = pp >= lp(mkm) - 1e-6
-            c.set_source_rgba(0.5, 1, 0.5, 0.95) if reached else c.set_source_rgba(1, 1, 1, 0.8)
-            c.arc(mx, my, 9, 0, 2 * math.pi)
-            c.fill()
+        if T[5] <= t < T[7]:  # GPS satellite parked next to the car
+            draw_icon(c, "iss", x - 50, y - 95, 0.5)
         hist.append((x, y))
         for i, (hx, hy) in enumerate(hist[-16:]):
             c.set_source_rgba(1, 0.6, 0.2, (i + 1) / 16 * 0.35)
             c.arc(hx, hy, 4 + 6 * i / 16, 0, 2 * math.pi)
             c.fill()
-        draw_car(c, x, y, t)
-        if t > t_arr + 1.5:  # twist: the Moon moves, a ghost target ahead of it
-            s = ease((t - t_arr - 1.5) / 1.0)
-            c.set_source_rgba(1, 1, 1, 0.8 * s)
-            c.set_line_width(4)
-            c.set_dash([10, 10])
-            c.arc(MOON[0] + 40, MOON[1] + 40, 190, -2.5, -2.5 + 1.2 * s)
+        sx_ = 1.0  # U-turn: the car flips to face Earth, and flips back at the very end for the loop
+        if t >= t_flip:
+            sx_ = math.cos(math.pi * ease((t - t_flip) / 0.5))
+            if t >= t_ret1:
+                sx_ = -math.cos(math.pi * ease((t - t_ret1) / 0.35))
+        c.save()
+        c.translate(x, y)
+        c.rotate(ANG)
+        c.scale(sx_, 1)
+        c.rotate(-ANG)
+        draw_car(c, 0, 0, t)
+        c.restore()
+        if arr < t < arr + 1.6:  # arrival sparks
+            ta = t - arr
+            for (ang, sp, col) in SPARK:
+                d = sp * (1 - math.exp(-ta * 2.5))
+                c.set_source_rgba(*col, max(0.0, 1 - ta / 1.4))
+                c.arc(MOON[0] + d * math.cos(ang), MOON[1] + d * math.sin(ang), 5, 0, 2 * math.pi)
+                c.fill()
+        c.restore()
+        # ---- screen-space scenes ----
+        a_sky = ease((t - T[1]) / 0.3) * 0.5 * (1 - ease((t - T[2]) / (tm2 + 0.4 - T[2]))) if t >= T[1] else 0.0
+        if a_sky > 0:  # lower atmosphere, fading to black
+            g = cairo.LinearGradient(0, 0, 0, H)
+            g.add_color_stop_rgba(0, 0.10, 0.25, 0.65, a_sky)
+            g.add_color_stop_rgba(1, 0.45, 0.70, 1.0, a_sky * 0.9)
+            c.set_source(g)
+            c.paint()
+        tp = wt(1, "airliners") + 0.15  # airliner passes the car
+        if abs(t - tp) < 0.8:
+            k = (t - (tp - 0.8)) / 1.6
+            px = lerp(1300, -300, k)
+            c.set_source_rgba(1, 1, 1, 0.35)
+            c.set_line_width(10)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.move_to(px + 90, 790)
+            c.line_to(px + 700, 790)
+            c.stroke()
+            draw_icon(c, "plane", px, 790, 1.7)
+        kt = wt(2, "space") - 0.05  # Karman line sweeps past
+        if 0 <= (t - kt) / 1.3 <= 1:
+            k = (t - kt) / 1.3
+            yy = lerp(560, 1450, ease(k))
+            al = math.sin(math.pi * min(1, k * 1.05))
+            c.set_source_rgba(1, 1, 1, 0.8 * al)
+            c.set_line_width(5)
+            c.set_dash([30, 18], -t * 80)
+            c.move_to(0, yy)
+            c.line_to(W, yy)
             c.stroke()
             c.set_dash([])
-            c.set_source_rgba(1, 0.88, 0.15, 0.9 * s)
-            c.arc(MOON[0] + 40 + 190 * math.cos(-1.3), MOON[1] + 40 + 190 * math.sin(-1.3), 16, 0, 2 * math.pi)
-            c.stroke()
-        c.restore()
-        if T[1] <= t <= t_arr + 0.4:  # speed streaks
-            fade = 1.0 if t < t_arr else max(0.0, 1 - (t - t_arr) / 0.4)
+            text(c, "100 KM: EDGE OF SPACE", 330, yy - 18, 34, fill=BLU, sw=6, alpha=al)
+        if T[3] - 0.1 <= t < T[4]:  # space station passes in front
+            k = (t - (T[3] - 0.1)) / (D[3] + 0.4)
+            draw_icon(c, "iss", lerp(-260, 1340, k), 660, 2.2)
+        if t >= T[4] and t < T[4] + 0.6:  # scale change: brief streak while the world shrinks
+            k = math.sin(math.pi * (t - T[4]) / 0.6)
+            c.set_source_rgba(1, 1, 1, 0.10 * k)
+            c.paint()
+        if T[1] <= t < T[7] + 0.3:  # speed streaks, lighter while zoomed far out
+            fade = 0.12 if T[4] < t < T[7] - 1 else 0.25
             ddx, ddy = -math.cos(ANG), -math.sin(ANG)
             c.set_line_cap(cairo.LINE_CAP_ROUND)
             c.set_line_width(3)
             for (qx, qy, ln) in STREAK:
                 px, py = (qx + ddx * t * 900) % W, (qy + ddy * t * 900) % H
-                c.set_source_rgba(1, 1, 1, 0.25 * fade)
+                c.set_source_rgba(1, 1, 1, fade * (1 if t < T[7] else max(0.0, 1 - (t - T[7]) / 0.3)))
                 c.move_to(px, py)
                 c.line_to(px - ddx * ln, py - ddy * ln)
                 c.stroke()
-        for li, mkm, name, det, ver, vcol, ic in MS:  # verdict flash
-            ag2 = t - tm[li]
-            if 0 <= ag2 < 0.2:
-                c.set_source_rgba(1, 1, 1, 0.3 * (1 - ag2 / 0.2))
-                c.paint()
-        if t - T[1] >= CUT and ag < 0.1 and t < t_arr:
-            c.set_source_rgba(1, 1, 1, 0.2 * (1 - ag / 0.1))
+        if 0 <= t - arr < 0.15:  # soft flash on arrival (kept faint so the image stays visible)
+            c.set_source_rgba(1, 1, 1, 0.12 * (1 - (t - arr) / 0.15))
             c.paint()
         top_chip(c)
-        if t < T[1]:
-            a = 1 - ease((t - T[0] - 0.8) / 0.4)
-            s = 1.25 - 0.25 * ease(t / 0.25)
-            c.save()
-            c.translate(540, 355)
-            c.scale(s, s)
-            c.translate(-540, -355)
-            text(c, "DRIVE TO", 540, 290, 118, alpha=a, sw=18)
-            text(c, "THE MOON?", 540, 420, 150, fill=(1, 0.88, 0.15), alpha=a, sw=20)
-            c.restore()
-        else:
-            a = ease((t - T[1]) / 0.4)
-            c.save()
+        # discreet counter + thin true-progress bar
+        show = T[1] - 0.4 <= t < T[7] or arr + 0.05 <= t < T[8] + 0.3
+        if show:
+            a = ease((t - (T[1] - 0.4)) / 0.3) * (1 - ease((t - T[8] - 0.1) / 0.2)) if t < T[7] else (1 - ease((t - T[8] - 0.1) / 0.2))
             c.push_group()
-            panel(c, 50, 175, 980, 285)
-            c.set_source_rgba(0.05, 0.08, 0.2, 0.62)
-            c.fill_preserve()
-            c.set_source_rgba(0.6, 0.85, 1, 0.45)
-            c.set_line_width(3)
-            c.stroke()
+            panel(c, 355, 185, 330, 62, 30)
+            c.set_source_rgba(0.05, 0.08, 0.2, 0.55)
+            c.fill()
             c.pop_group_to_source()
             c.paint_with_alpha(a)
+            text(c, clock_label(km), 520, 232, 42, fill=WHT, sw=7, alpha=a)
+            if not (wt(6, "five") <= t < T[7]):
+                c.set_source_rgba(1, 1, 1, 0.2 * a)
+                c.rectangle(375, 262, 290, 7)
+                c.fill()
+                c.set_source_rgba(*YEL, a)
+                c.rectangle(375, 262, 290 * km / KM, 7)
+                c.fill()
+            if t < T[7]:
+                text(c, "ILLUSTRATION, NOT TO SCALE", 520, 304, 28, fill=BLU, sw=4, alpha=0.7 * a)
+        if t < T[1] + 0.4:  # hook
+            if t < 1.5:
+                a = ease(t / 0.1) * (1 - ease((t - 1.2) / 0.3))
+                s = 1.2 - 0.2 * ease(t / 0.25)
+                c.save()
+                c.translate(520, 350)
+                c.scale(s, s)
+                text(c, "DRIVE TO", 0, -60, 108, alpha=a, sw=17)
+                text(c, "THE MOON?", 0, 70, 138, fill=YEL, alpha=a, sw=19)
+                c.restore()
+            a = ease((t - 1.5) / 0.25) * (1 - ease((t - T[1] + 0.1) / 0.4))
+            if a > 0:
+                text(c, "IMAGINARY ROAD  -  100 KM/H  -  NO STOPS", 520, 470, 44, fill=BLU, sw=8, alpha=a)
+        # one main number per stage, popped when the voice says it
+        big(c, t, wt(1, "seven") - 0.05, T[2] - 0.05, "AIRLINERS", 62, "7 MIN", 150, 760)
+        big(c, t, wt(2, "space") - 0.02, T[3] - 0.05, "SPACE", 62, "1 HOUR", 140, 760)
+        big(c, t, wt(3, "four") - 0.05, T[4] - 0.05, "SPACE STATION", 62, "4 HOURS", 140, 960)
+        big(c, t, wt(5, "eight") - 0.05, T[6] - 0.05, "GPS SATELLITES", 62, "8 DAYS", 140, 760)
+        t5 = wt(6, "five") - 0.05
+        if t5 <= t < T[7]:  # 5 percent of a true-to-scale bar
+            a = ease((t - t5) / 0.12) * (1 - ease((t - (T[7] - 0.25)) / 0.25))
+            fill_k = ease((t - t5) / 0.6) * 20200 / KM
+            c.save()
+            c.translate(520, 0)
+            c.set_source_rgba(1, 1, 1, 0.22 * a)
+            c.rectangle(-400, 800, 800, 46)
+            c.fill()
+            c.set_source_rgba(*YEL, a)
+            c.rectangle(-400, 800, 800 * fill_k, 46)
+            c.fill()
+            pop = 1 + 0.2 * max(0.0, 1 - (t - t5) / 0.18)
+            c.translate(0, 740)
+            c.scale(pop, pop)
+            text(c, "5%", 0, 0, 160, fill=YEL, sw=22, alpha=a)
             c.restore()
-            days = km / 2400.0  # 100 km/h nonstop
-            for cx, lab, val, unit, col in [(215, "DAY", f"{days:.1f}" if days < 10 else f"{int(days)}", "OF 160", (1, 0.88, 0.15)),
-                                            (540, "DISTANCE", f"{int(km):,}", "KM", (1, 1, 1)),
-                                            (865, "FUEL USED", f"{int(26900 * km / KM):,}", "LITERS", (1, 0.5, 0.25))]:
-                text(c, lab, cx, 240, 38, fill=(0.7, 0.9, 1), sw=6, alpha=a)
-                text(c, val, cx, 350, 92 if len(val) < 8 else 78, fill=col, sw=12, alpha=a)
-                text(c, unit, cx, 398, 34, fill=(0.7, 0.9, 1), sw=6, alpha=a)
-            c.set_source_rgba(1, 1, 1, 0.2 * a)
-            c.rectangle(90, 425, 900, 14)
+        big(c, t, arr + 0.05, T[8] + 0.35, "", 0, "160 DAYS.", 150, 700)
+        if arr + 0.05 <= t < T[8] + 0.35:
+            a = ease((t - arr - 0.25) / 0.1) * (1 - ease((t - T[8] - 0.1) / 0.25))
+            text(c, "NONSTOP.", 520, 860, 120, fill=WHT, sw=17, alpha=a)
+        if T[7] <= t < arr:  # calendar flips while the road shrinks ahead
+            days = hours(km) / 24
+            fr = days - int(days)
+            sq = 1 + 0.07 * max(0.0, 1 - fr * 6)
+            a = ease((t - T[7]) / 0.2) * (1 - ease((t - (arr - 0.2)) / 0.2))
+            c.save()
+            c.translate(520, 760)
+            c.scale(sq, sq)
+            rounded_rect(c, -190, -190, 380, 380, 36)
+            c.set_source_rgba(0.97, 0.97, 1, 0.95 * a)
             c.fill()
-            c.set_source_rgba(1, 0.88, 0.15, a)
-            c.rectangle(90, 425, 900 * pp, 14)
+            rounded_rect(c, -190, -190, 380, 110, 36)
+            c.set_source_rgba(0.9, 0.2, 0.2, a)
             c.fill()
-            pill(c, 335, 478, 410, 56, 0.14 * a)
-            c.fill()
-            text(c, "SPEED  100 KM/H", 540, 522, 40, fill=(1, 1, 1), sw=7, alpha=a)
-            for li, mkm, name, det, ver, vcol, ic in MS:  # NEXT card, then verdict stamp
-                if T[li] <= t < tm[li]:
-                    al = ease((t - T[li]) / 0.2)
-                    if ic:
-                        draw_icon(c, ic, 540, 690, 1.0)
-                    text(c, "NEXT:", 540, 600, 48, fill=(0.7, 0.9, 1), sw=8, alpha=al)
-                    text(c, name, 540, 800 if ic else 720, 82, fill=(1, 0.88, 0.15), sw=13, alpha=al)
-                    text(c, det, 540, 870 if ic else 790, 46, fill=(1, 1, 1), sw=8, alpha=al)
-                elif tm[li] <= t < tm[li] + 1.2:
-                    ag2 = t - tm[li]
-                    al = ease(ag2 / 0.1) * (1 - ease((ag2 - 0.9) / 0.3))
-                    pop = 1 + 0.3 * max(0.0, 1 - ag2 / 0.18)
-                    c.save()
-                    c.translate(540, 760)
-                    c.scale(pop, pop)
-                    text(c, name, 0, -90, 50, fill=(1, 1, 1), sw=9, alpha=al)
-                    text(c, ver, 0, 20, 112 if len(ver) < 11 else 94, fill=vcol, sw=15, alpha=al)
-                    c.restore()
-            for ti, l1, l2 in ((T[5] + 0.45 * D[5], "190 MILLION", "WHEEL TURNS"),
-                               (T[6] + 0.55 * D[6], "27,000 LITERS", "OF FUEL BURNED")):
-                ag2 = t - ti
-                if 0 <= ag2 < 1.7:
-                    al = ease(ag2 / 0.15) * (1 - ease((ag2 - 1.3) / 0.4))
-                    pop = 1 + 0.25 * max(0.0, 1 - ag2 / 0.2)
-                    c.save()
-                    c.translate(540, 1120)
-                    c.scale(pop, pop)
-                    text(c, l1, 0, -20, 80, fill=(1, 0.88, 0.15), sw=13, alpha=al)
-                    text(c, l2, 0, 50, 50, fill=(1, 1, 1), sw=9, alpha=al)
-                    c.restore()
-            if t >= t_arr:
-                ta = t - t_arr
-                for (ang, sp, col) in SPARK:
-                    d = sp * (1 - math.exp(-ta * 2.5))
-                    c.set_source_rgba(*col, max(0.0, 1 - ta / 1.6))
-                    c.arc(MOON[0] + d * math.cos(ang), MOON[1] + d * math.sin(ang), 5, 0, 2 * math.pi)
-                    c.fill()
-            if T[7] + 0.2 <= t < T[7] + 2.6:
-                al = ease((t - T[7] - 0.2) / 0.2) * (1 - ease((t - T[7] - 2.2) / 0.4))
-                text(c, "AIM WHERE THE", 540, 640, 58, fill=(1, 1, 1), sw=10, alpha=al)
-                text(c, "MOON WILL BE", 540, 720, 80, fill=(1, 0.88, 0.15), sw=13, alpha=al)
-        draw_caption(c, chunks, t, y=1480)
-        if t > T[8] + 0.2:
-            text(c, "+160 DAYS TO DRIVE BACK", 540, 1690, 58, fill=(1, 0.5, 0.25), sw=10, alpha=ease((t - T[8] - 0.2) / 0.3))
+            text(c, "DAY", 0, -105, 70, fill=WHT, stroke=(0.5, 0.05, 0.05), sw=6, alpha=a)
+            text(c, f"{int(round(days))}", 0, 100, 200, fill=(0.1, 0.1, 0.2), stroke=(1, 1, 1), sw=2, alpha=a)
+            c.restore()
+        final_big = wt(9, "drive") - 0.15
+        if t >= final_big:
+            a = ease((t - final_big) / 0.1) * (1 - ease((t - (tot - 0.4)) / 0.35))
+            pop = 1 + 0.2 * max(0.0, 1 - (t - final_big) / 0.18)
+            c.save()
+            c.translate(520, 760)
+            c.scale(pop, pop)
+            text(c, "NOW", 0, -120, 100, fill=WHT, sw=16, alpha=a)
+            text(c, "DRIVE BACK.", 0, 20, 128, fill=YEL, sw=18, alpha=a)
+            c.restore()
+        else:
+            draw_caption2(c, chunks, t, hi=HI)
         c.set_source_rgba(1, 1, 1, 0.9)
-        c.rectangle(0, 0, W * t / tot, 10)
+        c.rectangle(0, 0, W * t / tot, 8)
         c.fill()
 
     MUSIC = (os.path.join(AUDIO, "music", "Impact Moderato.mp3"), 2.0)
-    ev = [("whoosh-medium-medium", T[0], 0.5), ("whoosh-fast-hard", T[1], 0.5)]
-    for li, mkm, name, det, ver, vcol, ic in MS:
-        ev.append(("pop-large-in", tm[li], 0.55))
-        if li in (2, 5):
-            ev.append(("tone-ding-high", tm[li], 0.4))
-    ev += [("riser-4s-strong", t_arr - 2.5, 0.5), ("impact-heavy-hard", t_arr, 0.8),
-           ("shimmer-medium-bright", t_arr + 0.1, 0.6),
-           ("pop-large-in", T[5] + 0.45 * D[5], 0.45), ("pop-large-in", T[6] + 0.55 * D[6], 0.45),
-           ("whoosh-slow-hard", T[7] + 0.2, 0.5),
-           ("sting-minimal-short", total - 1.9, 0.7)]
-    for i in range(1, int((t_arr - T[1]) / CUT) + 1):
-        ev.append(("whoosh-fast-hard" if i % 2 else "pop-large-in", T[1] + i * CUT, 0.28))
-    tk = T[1] + 0.4
-    while tk < t_arr - 4:
-        ev.append(("time-clock", tk, 0.15))
-        tk += 1.5
+    kt0 = wt(2, "space") - 0.05
+    ev = [("bass-rumble-medium", 0.1, 0.45), ("pop-large-in", 0.05, 0.4),
+          ("whoosh-medium-medium", wt(1, "airliners") + 0.15, 0.5),
+          ("pop-large-in", wt(1, "seven"), 0.4),
+          ("shimmer-medium-bright", kt0 + 0.5, 0.4), ("pop-large-in", wt(2, "space"), 0.4),
+          ("whoosh-slow-hard", T[3] + 0.9, 0.4), ("pop-large-in", wt(3, "four"), 0.4),
+          ("reverse-whoosh-medium-strong", T[4] + 0.6, 0.45),
+          ("pop-large-in", wt(5, "eight"), 0.4), ("pop-large-in", wt(6, "five"), 0.45),
+          ("riser-4s-strong", arr, 0.45), ("impact-heavy-hard", arr, 0.75), ("shimmer-medium-bright", arr + 0.1, 0.45),
+          ("move-spin", t_flip, 0.4), ("whoosh-fast-hard", t_flip + 0.5, 0.45),
+          ("whoosh-slow-hard", T[9] + 0.4, 0.4), ("pop-large-in", wt(9, "drive") - 0.1, 0.45)]
+    tk = T[7] + 0.2
+    while tk < arr - 0.3:
+        ev.append(("time-clock", tk, 0.14))
+        tk += 0.28
     return voice, draw, MUSIC, ev, total
 
 
@@ -314,7 +408,18 @@ if __name__ == "__main__":
     print("total", round(total, 1))
     if "--dry" in sys.argv:
         sys.exit()
+    if "--frames" in sys.argv:  # debug: write PNGs at given times
+        cv = Canvas()
+        for tt in sys.argv[sys.argv.index("--frames") + 1].split(","):
+            c = cv.c
+            c.set_operator(cairo.OPERATOR_OVER)
+            c.set_source_rgb(0, 0, 0)
+            c.paint()
+            draw(c, float(tt), total)
+            cv.s.write_to_png(f"frame_{tt}.png")
+        sys.exit()
     render_video(draw, total, "ms_video.mp4")
-    real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "ms_audio.wav")
-    mux("ms_video.mp4", "ms_audio.wav", "whatif_drive2_final.mp4")
+    real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "ms_raw.wav", music_gain=0.26, duck=0.6)
+    master("ms_raw.wav", "ms_audio.wav", I=-15.0, TP=-1.2)
+    mux("ms_video.mp4", "ms_audio.wav", "whatif_drive2_improved.mp4")
     print("done")
