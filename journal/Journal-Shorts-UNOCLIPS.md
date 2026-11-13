@@ -106,3 +106,12 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - README du dépôt réécrit : organisation et commandes. Commit `8198b50`.
 - Dossier `skills/` du dépôt : ancien emplacement, remplacé par `plugins/unoclips-shorts/`.
 - Non fait : suppression des anciens fichiers vidéo sur le PC (demande explicite requise).
+
+---
+
+## 2026-11-13 (suite 8) : archive du PC vers le dépôt
+- `archive/pc-2026-11-13/` : 49 fichiers copiés depuis le PC : 18 MP4, 5 WAV, 6 PNG, 15 scripts Python, plugin YouTube (code, sans token). Environ 150 Mo.
+- `.gitignore` : exception `!archive/**` (les MP4/WAV étaient ignorés au premier envoi, corrigé).
+- Commit `87a6299` puis correction du `.gitignore`.
+- **Non supprimé** : copies locales (`Videos\UNOCLIPS_code`, `youtube-studio-publisher`), en attente de confirmation de l'utilisateur.
+- Le clone local `clip-pipeline` et la jonction `~/.claude/skills` sont nécessaires au fonctionnement des skills.
