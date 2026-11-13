@@ -152,3 +152,11 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - Narration resserrée en 6 phrases, avec une fin qui relance (« You still have to drive back »), et « +160 DAYS TO DRIVE BACK » en dernier plan.
 - 19,7 s, son mesuré -19,4 dB moyenne, -3,4 dB crête, pas écouté. Hypothèses des chiffres notées dans `renders/whatif_drive_final.publish.md`.
 - Limite : pas d'image du pop-up « 540 GAS STOPS ».
+
+---
+
+## 2026-11-13 (suite 13) : version « milestones » d'après un TikTok exemple
+- Vidéo exemple téléchargée (80 s, via yt-dlp, dossier temporaire), analysée en images : compteur en direct, carte « NEXT: objet », verdict « Missed it / Nope », zoom arrière, fin à retournement. Copie temporaire à supprimer sur accord.
+- Nouveau `whatif/drive_milestones.py` (44,4 s) : étapes avion 11 km, espace 100 km, station 400 km, GPS 20 200 km, mi-chemin, Lune ; route en échelle log ; retournement « aim where the Moon will be » ; « +160 DAYS TO DRIVE BACK ».
+- Correction après contrôle d'images : noms sur la route retirés (chevauchaient les cartes).
+- Son mesuré -19,8 dB moyenne, -1,5 dB crête, pas écouté.
