@@ -54,6 +54,11 @@ def build_voice(lines, gaps=None, start=0.35, voice=VOICE):
             if i < len(parts) - 1:
                 pieces.append(np.zeros(int(0.16 * SR), dtype=np.float32))
         return np.concatenate(pieces)
+    import re as _re
+    from concurrent.futures import ThreadPoolExecutor
+    sents = sorted({pt for t in lines for pt in _re.split(r'(?<=[.?!])\s+', t.strip())})
+    with ThreadPoolExecutor(max_workers=8) as ex:  # fetch uncached voice lines in parallel
+        list(ex.map(lambda s: _tts_file(s, voice), sents))
     arrs = [one(t) for t in lines]
     starts, t = [], start
     for a, g in zip(arrs, gaps):

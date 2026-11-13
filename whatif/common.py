@@ -97,7 +97,8 @@ class FFPipe:
         self.p = subprocess.Popen(
             [FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
-             "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", out],
+             *(["-crf", "24", "-preset", "veryfast"] if os.environ.get("WHATIF_PREVIEW") else ["-crf", "16", "-preset", "medium"]),
+             "-pix_fmt", "yuv420p", out],
             stdin=subprocess.PIPE)
 
     def write(self, b):
