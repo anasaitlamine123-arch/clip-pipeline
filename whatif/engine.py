@@ -152,105 +152,6 @@ def top_chip(c, label="WHAT IF?"):
 
 
 # ---------------- sfx / audio synthesis ----------------
-class Sfx(Mix):
-    def lowpass_noise(self, n, k):
-        x = self.rng.standard_normal(n + k)
-        c = np.cumsum(x)
-        return (c[k:] - c[:-k])[:n] / math.sqrt(k)
-
-    def impact(self, t, vol=0.8):
-        self.kick(t, vol)
-        n = int(1.0 * SR)
-        x = np.arange(n) / SR
-        noise = self.lowpass_noise(n, 12) * np.exp(-x * 5)
-        self._add(t, noise * vol * 0.35)
-        sub = np.sin(2 * np.pi * 38 * x) * np.exp(-x * 3.2)
-        self._add(t, sub * vol * 0.6)
-
-    def riser(self, t, dur=1.5, vol=0.4):
-        n = int(dur * SR)
-        x = np.arange(n) / SR
-        f = 180 * (1 + 5 * (x / dur) ** 2)
-        ph = 2 * np.pi * np.cumsum(f) / SR
-        s = np.sin(ph) * 0.5 + self.lowpass_noise(n, 8) * 0.5
-        env = (x / dur) ** 1.7
-        self._add(t, s * env * vol)
-
-    def rumble(self, t, dur=3.0, vol=0.5, start=0.2, end=1.0):
-        n = int(dur * SR)
-        x = np.arange(n) / SR
-        s = self.lowpass_noise(n, 250) * 0.6 + np.sin(2 * np.pi * 48 * x + 3 * np.sin(2 * np.pi * 7 * x)) * 0.7
-        env = np.linspace(start, end, n) * np.minimum(1, x / 0.3) * np.minimum(1, (dur - x) / 0.3)
-        self._add(t, s * env * vol)
-
-    def pad(self, t, f, dur, vol=0.12):
-        n = int(dur * SR)
-        x = np.arange(n) / SR
-        s = np.zeros(n)
-        for det in (-0.004, 0, 0.004):
-            s += np.sin(2 * np.pi * f * (1 + det) * x + det * 40)
-        s += 0.4 * np.sin(2 * np.pi * f * 2 * x)
-        env = np.minimum(1, x / 1.2) * np.minimum(1, (dur - x) / 1.5)
-        lfo = 0.8 + 0.2 * np.sin(2 * np.pi * 0.25 * x)
-        self._add(t, s * env * lfo * vol)
-
-    def ping(self, t, f=1318.5, vol=0.25):
-        self.bell(t, f, vol, 1.0)
-
-    def tick(self, t, vol=0.25):
-        n = int(0.05 * SR)
-        x = np.arange(n) / SR
-        self._add(t, np.sin(2 * np.pi * 1700 * x) * np.exp(-x * 90) * vol)
-
-    def ambient_music(self, dur, root=110.0, vol=1.0, bpm=84, pulse=True):
-        chords = [[0, 7, 12, 15], [-4, 3, 8, 12], [-7, 0, 5, 9], [-2, 5, 10, 14]]
-        t, bar = 0.0, 0
-        step = 4 * 60 / bpm * 1.0
-        while t < dur:
-            ch = chords[bar % 4]
-            for n in ch:
-                self.pad(t, root * 2 ** (n / 12), step + 1.5, 0.10 * vol)
-            t += step
-            bar += 1
-        beat = 60 / bpm
-        tt = 0.0
-        k = 0
-        while tt < dur and pulse:
-            if k % 2 == 0:
-                self.kick(tt, 0.20 * vol)
-            self.hat(tt + beat / 2, 0.04 * vol)
-            if k % 4 == 3:
-                self.pluck(tt + beat / 2, root * 8 * 2 ** (chords[(k // 8) % 4][1] / 12), 0.05 * vol, 0.5)
-            tt += beat
-            k += 1
-
-
-def mix_down(voice, music_fn, sfx_fn, total, out_wav):
-    n = int(total * SR)
-    m = Sfx(total)
-    music_fn(m)
-    s = Sfx(total)
-    sfx_fn(s)
-    mus = m.b[:n]
-    # duck music under the voice
-    v = np.zeros(n, dtype=np.float32)
-    v[:len(voice)] = voice[:n]
-    env = np.abs(v)
-    k = int(0.12 * SR)
-    env = np.convolve(env, np.ones(k) / k, mode="same")
-    env = np.clip(env / 0.12, 0, 1)
-    duck = 1 - 0.6 * env
-    mus = mus * duck.astype(np.float32)
-    mix = v * 1.0 + mus * 0.55 + s.b[:n] * 0.7
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1) * 0.85
-    pcm = (mix * 32767).astype(np.int16)
-    with wave.open(out_wav, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(pcm.tobytes())
-
-
 def render_video(draw, total, out_mp4, fps_total=None):
     cv = Canvas()
     pipe = FFPipe(out_mp4)
@@ -267,7 +168,7 @@ def render_video(draw, total, out_mp4, fps_total=None):
 
 
 # ---------------- real (recorded) SFX + music ----------------
-SP = os.environ.get("WHATIF_ASSETS", r"C:\Users\ANASAI~1\AppData\Local\Temp\claude\924c47ff32f14352\eb67d3b5-da0a-47c7-9225-7b52d0474fda\scratchpad")
+AUDIO = os.environ.get("UNOCLIPS_AUDIO", r"C:\Users\Anas Ait Lamine\clip-pipeline\audio")  # repo audio/
 SYNC = {
     "whoosh-slow-hard": .403, "whoosh-medium-hard": .201, "whoosh-medium-medium": .209, "whoosh-fast-hard": .092,
     "reverse-whoosh-medium-strong": .682, "riser-1s-strong": .984, "riser-2s-strong": 1.978, "riser-4s-strong": 3.977,
@@ -292,7 +193,7 @@ def _load_audio(path):
 
 
 def _find_sfx(sid):
-    for root, _, files in os.walk(os.path.join(SP, "sfx")):
+    for root, _, files in os.walk(os.path.join(AUDIO, "sfx-kit-cc0")):
         if sid + ".wav" in files:
             return os.path.join(root, sid + ".wav")
     raise FileNotFoundError(sid)

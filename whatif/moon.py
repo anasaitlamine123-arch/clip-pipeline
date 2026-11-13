@@ -387,7 +387,7 @@ def build():
         c.rectangle(0, 0, W * t / tot, 10)
         c.fill()
 
-    MUSIC = (os.path.join(SP, "music", "Dark Fog.mp3"), 20.0)
+    MUSIC = (os.path.join(AUDIO, "music", "Dark Fog.mp3"), 20.0)
 
     ev = [
         ("whoosh-medium-medium", T[0], 0.5),
