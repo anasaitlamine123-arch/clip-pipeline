@@ -20,3 +20,6 @@ __pycache__/
 
 # Renders: versionnés sur GitHub (règle : tout sur le repo)
 !renders/*.mp4
+
+# Archive of PC work: versioned on purpose
+!archive/**
