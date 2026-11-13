@@ -17,3 +17,6 @@ __pycache__/
 # keep the recorded audio assets
 !audio/**/*.wav
 !audio/**/*.mp3
+
+# Renders: versionnés sur GitHub (règle : tout sur le repo)
+!renders/*.mp4

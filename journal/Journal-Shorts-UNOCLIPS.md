@@ -1,0 +1,108 @@
+# Journal Claude : Shorts UNOCLIPS
+
+Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaque action importante est notée ici. Les entrées les plus récentes sont en haut.
+
+---
+
+## 2026-11-13
+
+### Plugin YouTube Studio Publisher
+- Copié du dossier USB `D:\CLAUDE_SETUP\YouTubeStudioPublisher\youtube-studio-publisher` vers `C:\Users\Anas Ait Lamine\youtube-studio-publisher` (la clé USB était absente).
+- `.claude.json` : chemin du serveur `youtube-studio-publisher` remplacé par le chemin sur le PC. Sauvegarde : `.claude.json.bak-ytpublisher`.
+- Vérifié : le serveur démarre en stdio, expose 8 outils (`setup_instructions`, `connect_youtube`, `my_channel`, `preview_upload`, `upload_video`, `recent_uploads`, `check_video`, `update_video`). `my_channel` renvoie UNOCLIPS. `recent_uploads` fonctionne.
+- Non fait : tests unitaires (`pytest` absent, USB débranchée). Rien installé sur le PC.
+
+### Vidéos What If (Lune et Trou)
+- v2 publiées puis, sur demande de l'utilisateur, passées **en privé** (4 vidéos) :
+  - Lune v2 `1Emlinc7-Eg`
+  - Trou v2 `EqQ9inl3rtc`
+  - doublons v1 `BdzPDdEQ5Hk` et `favm6Bsfha4`
+- Vérifié avec `recent_uploads` : les 4 sont `private`. Les Shorts couleurs (`7hHptC_lHJ8`) et billes (`dIbh9pDDWjQ`) restent publics.
+- Titre et description inchangés. Rien supprimé.
+
+### Audio (réel, pas synthétisé)
+- Bruitages : 32 WAV CC0 du kit wyzowl/sfx-kit (`sounds/<catégorie>/<id>.wav`, 48 kHz 24 bits).
+- Musique : « Dark Fog » et « Impact Moderato », Kevin MacLeod, CC BY 4.0. Crédit à mettre dans la description.
+- Voix : `en-US-AndrewMultilingualNeural` (Edge neural TTS). Pas de clé ElevenLabs.
+- Niveau final : −14 LUFS. **Pas encore écouté par l'utilisateur** (seulement mesuré).
+
+### GitHub
+- Dépôt privé `anasaitlamine123-arch/clip-pipeline`.
+- Commit `6321415` : scripts `whatif/` et `audio/SOURCES.md`, sans les fichiers audio (bloqués par `.gitignore`).
+- Commit `1c9aacf` : ajout de `audio/sfx-kit-cc0/` (32 WAV) et `audio/music/` (2 MP3), avec exceptions dans `.gitignore`.
+
+### Nettoyage
+- Supprimés (temporaires, scratchpad) : `sfx/`, `music/`, `kit/`, clone `repo/`.
+- Restent sur le PC : les rendus dans `C:\Users\Anas Ait Lamine\Videos\UNOCLIPS_code\whatif\`.
+
+### En attente
+- Copier le travail sur `D:\CLAUDE_SETUP\` quand la clé est branchée.
+- Mettre à jour le skill `clip-shorts-fast` (leçons, temps mesurés). Il n'apparaît pas dans la liste des skills de cette session.
+- Choisir le concept de la prochaine vidéo.
+- Lancer les tests du plugin quand `pytest` peut être installé sur la clé.
+- Serveur `claude-openai-bridge` toujours déconnecté (sans lien avec le plugin YouTube).
+
+---
+
+## 2026-11-13 (suite) : skills pour la prochaine vidéo
+- Demande : utiliser tous les skills utiles, et noter chaque action dans Obsidian.
+- Skills disponibles dans cette session et retenus : `streamer-clip-studio` (Shorts avec sous-titres, SFX et montage rythmé).
+- Non disponibles dans cette session (à vérifier sur la clé USB) : `clip-shorts-fast`, `claude-shorts`, `claude-video`, `steal`, `claude-mem`.
+- Graphify : pas de dossier `graphify-out/` dans `UNOCLIPS_code` ni dans `whatif`, rien à interroger.
+- Rendu code : scripts `whatif/engine.py`, `moon.py`, `hole.py`.
+
+---
+
+## 2026-11-13 (suite 2) : skills économiques
+- Demande : être plus économe sans perdre en qualité ; installer Ponytail et les autres skills dans le dépôt GitHub ; les utiliser à chaque vidéo.
+- Ponytail trouvé : dépôt `DietrichGebert/ponytail`, licence MIT, version 5.3.3. Revu avant installation : ses hooks lancent du code à chaque session et peuvent lire les transcriptions. **Non installés** : seuls les fichiers `SKILL.md` (6 skills) ont été copiés.
+- Dépôt `anasaitlamine123-arch/clip-pipeline`, commit `f10385a` : `skills/ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `LICENSE-ponytail`, et `WORKFLOW.md` (ordre des skills à chaque vidéo).
+- `~/.claude/skills` est un lien vers `D:\CLAUDE_SETUP\skills` (clé USB). La clé étant débranchée, rien n'a été copié localement. Les skills ne sont donc pas actifs dans cette session.
+- Skills de la catalogue proposés à l'installation : `token-efficiency-audit` (MSApps) et `Concise Intuitive Answers`.
+- Constat : Ponytail vise le code, pas le montage vidéo. Les économies sur les vidéos viennent surtout de réponses courtes et d'une lecture unique des fichiers.
+
+---
+
+## 2026-11-13 (suite 3) : skills fonctionnels depuis le dépôt privé
+- Dépôt `anasaitlamine123-arch/clip-pipeline` confirmé **PRIVÉ**.
+- Commit `a6e1089` : skills déplacés dans `plugins/unoclips-shorts/skills/` (ponytail, ponytail-audit/debt/gain/help/review, clip-shorts-fast, claude-shorts, claude-video) ; ajout de `plugins/unoclips-shorts/.claude-plugin/plugin.json` et de `.claude-plugin/marketplace.json` (marketplace `unoclips`).
+- Clone local : `C:\Users\Anas Ait Lamine\clip-pipeline`.
+- `~/.claude/skills` : l'ancien lien pointait vers `D:\CLAUDE_SETUP\skills` (clé absente). Remplacé par une jonction vers `C:\Users\Anas Ait Lamine\clip-pipeline\plugins\unoclips-shorts\skills`. Les 9 dossiers sont visibles.
+- Non vérifié : chargement effectif par Claude Code (il faut relancer la session).
+- Reste sur le USB : `clip-shorts-fast/scripts` appelle encore `D:\CLAUDE_SETUP\tools\pylibs` et `D:\CLAUDE_SETUP\CLIPS`.
+- Vidéo « Sun vanished » rendue : `whatif\whatif_sun_final.mp4`, 20,8 s, non publiée (en attente d'accord).
+
+---
+
+## 2026-11-13 (suite 4) : équipe de sous-agents
+- Commit de la structure : `plugins/unoclips-shorts/ROLES.md` et 8 fichiers dans `plugins/unoclips-shorts/agents/` (scenariste, image-producteur, son-producteur, monteur, testeur-son, testeur-image, sous-titres, publication-marketing).
+- Pyramide : production en base (en parallèle), qualité au milieu, publication-marketing au sommet. La publication reste soumise à ton accord.
+- Non vérifié : enregistrement des agents par Claude Code (à faire après relance de la session).
+
+---
+
+## 2026-11-13 (suite 5) : équipe allégée
+- 8 agents remplacés par 3 : `producteur` (sonnet, image + son + montage), `qualite` (haiku, contrôle), `publication` (haiku, titres et description, ne publie pas).
+- Le scénario reste dans la session principale.
+- Commit suivant (`git log` du dépôt) ; non vérifié : enregistrement des agents par Claude Code (relance requise).
+
+---
+
+## 2026-11-13 (suite 6) : rendu plus rapide
+- `engine.py` : téléchargement des phrases de voix en parallèle (8 threads), pour les phrases non cachées.
+- `common.py` : `WHATIF_PREVIEW=1` passe à `veryfast` crf 24 pour les aperçus ; sans la variable, réglage final inchangé (crf 16, medium).
+- Mesures (voix déjà en cache) : aperçu 13,5 s ; rendu final 15 s pour `sun.py` (20,8 s de vidéo). Le goulot est le dessin image par image en Python, pas l'encodage.
+- Non mesuré : gain de la voix parallèle sur de nouvelles phrases.
+- `whatif_sun_final.mp4` a été réécrit en qualité finale après le test d'aperçu.
+- Commit dans `clip-pipeline` (whatif/).
+
+---
+
+## 2026-11-13 (suite 7) : organisation et simplification
+- Audio lu directement dans `clip-pipeline\audio` (variable `UNOCLIPS_AUDIO` possible). Plus de copie dans le dossier temporaire.
+- `engine.py` : code de synthèse inutilisé supprimé (`Sfx`, `mix_down`).
+- `sun.py`, `moon.py`, `hole.py` pointent vers la même source audio.
+- Vérifié : `sun.py` rend 20,77 s, moyenne −19,4 dB, crête −3,9 dB, en 22 s (voix en cache).
+- README du dépôt réécrit : organisation et commandes. Commit `8198b50`.
+- Dossier `skills/` du dépôt : ancien emplacement, remplacé par `plugins/unoclips-shorts/`.
+- Non fait : suppression des anciens fichiers vidéo sur le PC (demande explicite requise).

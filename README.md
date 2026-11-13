@@ -22,5 +22,8 @@ WHATIF_PREVIEW=1 python sun.py   # aperçu rapide
 Les chemins audio sont `audio/` du dépôt, ou la variable `UNOCLIPS_AUDIO`.
 
 ## Règles
+- **Rien n'est créé sur le PC pour stockage** : tout ce qui est produit (vidéos, journal, fichiers) est versionné dans ce dépôt.
+- `journal/` : journal de bord des Shorts (remplace le coffre Obsidian pour les nouvelles entrées).
+- `renders/` : vidéos finies (MP4).
 - Rien n'est publié sans accord de l'utilisateur. Les vidéos sont d'abord privées.
 - Les vidéos et les fichiers audio ne sont pas versionnés (`.gitignore`), sauf les sources audio CC0/CC BY.
