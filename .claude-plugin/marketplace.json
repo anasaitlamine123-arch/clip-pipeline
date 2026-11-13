@@ -1,0 +1,7 @@
+{
+  "name": "unoclips",
+  "owner": {"name": "anasaitlamine123-arch"},
+  "plugins": [
+    {"name": "unoclips-shorts", "source": "./plugins/unoclips-shorts", "description": "Shorts workflow skills (private repo)."}
+  ]
+}
