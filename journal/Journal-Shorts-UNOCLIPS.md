@@ -125,3 +125,11 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 - Faits vérifiés : 384 400 km, 160 jours à 100 km/h, 1 h pour 100 km, environ 26 900 L à 7 L/100 km.
 - Pas d'agents lancés (coût plus élevé pour une vidéo de 22 s). Équipe et router appliqués en ligne : contrôle et texte faits par moi.
 - Limite : le texte « 100 KM = SPACE » s'affiche au jour 95.
+
+---
+
+## 2026-11-13 (suite 10) : version détaillée de « drive to the Moon »
+- Scène refaite dans `whatif/drive.py` : Terre texturée (continents, nuages, calottes, atmosphère), Lune avec cratères et mers, nébuleuse, étoiles scintillantes, route lumineuse avec lignes animées, voiture avec phares et flamme, panneau d'infos (jour, altitude puis distance, carburant, barre de progression, vitesse 100 km/h), étincelles à l'arrivée.
+- Narration réordonnée : « 100 km = espace en 1 heure » arrive maintenant au début du trajet, quand l'altitude monte à 100 km. Le décalage signalé avant est corrigé.
+- `engine.py` : sous-titres, espace entre mots augmenté et rebond réduit (le mot actif ne chevauche plus le mot précédent).
+- Contrôle : 12 images clés, aucun chevauchement. Son mesuré, pas écouté.

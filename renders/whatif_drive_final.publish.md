@@ -1,6 +1,6 @@
 # What If you drove to the Moon? : texte de publication (NON PUBLIÉ)
 
-Fichier : `renders/whatif_drive_final.mp4` (22,4 s). État : en attente d'accord de l'utilisateur. Plan : privé d'abord, « made for kids » oui, public seulement après accord.
+Fichier : `renders/whatif_drive_final.mp4` (20,4 s). État : en attente d'accord de l'utilisateur. Plan : privé d'abord, « made for kids » oui, public seulement après accord.
 
 ## Titres (au choix)
 1. What If You Drove to the Moon? #shorts
@@ -16,5 +16,4 @@ What if you could drive to the Moon at highway speed? 160 days, about 26,900 lit
 - Carburant : 384 400 km x 7 L/100 km, environ 26 900 L.
 
 ## Limites
-- Le son a été mesuré (moyenne -19,7 dB, crête -3,2 dB) mais pas écouté.
-- Le texte « 100 KM = SPACE » s'affiche quand la voiture est déjà au jour 95 : l'ordre de la narration et du compteur ne coïncide pas.
+- Le son a été mesuré (niveau mesuré, pas écouté) mais pas écouté.

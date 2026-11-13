@@ -110,7 +110,7 @@ def draw_caption(c, chunks, t, y=1390, size=104):
             c.select_font_face("Impact")
             c.set_font_size(size)
             widths = [c.text_extents(w[0].upper()).x_advance for w in ch]
-            space = size * 0.28
+            space = size * 0.42
             tot = sum(widths) + space * (len(ch) - 1)
             if tot > 980:
                 sc = 980 / tot
@@ -123,7 +123,7 @@ def draw_caption(c, chunks, t, y=1390, size=104):
                 age = t - w[1]
                 pop = 1.0
                 if 0 <= age < 0.18:
-                    pop = 1 + 0.28 * math.sin(age / 0.18 * math.pi) * (1 if active else 0.4)
+                    pop = 1 + 0.18 * math.sin(age / 0.18 * math.pi) * (1 if active else 0.4)
                 elif age < 0:
                     pop = 0
                 if pop <= 0:
