@@ -461,5 +461,5 @@ if __name__ == "__main__":
         sys.exit()
     render_video(draw, total, "drive_video.mp4")
     real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "drive_audio.wav")
-    mux("drive_video.mp4", "drive_audio.wav", "whatif_drive_final.mp4")
+    finish("drive_video.mp4", "drive_audio.wav", "whatif_drive_final.mp4")
     print("done")

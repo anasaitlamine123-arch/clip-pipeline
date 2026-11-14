@@ -197,7 +197,10 @@ def draw_caption2(c, chunks, t, hi=(), y=1390, size=88, max_w=800, cx=520):
         x += (wd + space) * sc
 
 
-def master(src, dst, I=-15.0, TP=-1.2, LRA=9.0):
+OUT_SR = 48000  # sortie finale stéréo 48 kHz ; le mixage reste à SR (44,1 kHz) pour le cache voix
+
+
+def master(src, dst, I=-14.0, TP=-1.0, LRA=9.0):
     """Gentle compression + two-pass loudness normalisation (not an official platform requirement)."""
     import json, re
     pre = "acompressor=threshold=0.125:ratio=3:attack=8:release=140:makeup=2"
@@ -207,8 +210,14 @@ def master(src, dst, I=-15.0, TP=-1.2, LRA=9.0):
     m = json.loads(re.findall(r"\{.*?\}", r.stderr, re.S)[-1])
     af = (f"{pre},{base}:measured_I={m['input_i']}:measured_LRA={m['input_lra']}:measured_TP={m['input_tp']}"
           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", src, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", dst],
-                   check=True)
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", src, "-af", af, "-ac", "2", "-ar", str(OUT_SR),
+                    "-c:a", "pcm_s16le", dst], check=True)
+
+
+def finish(video, raw_wav, out):
+    """Chemin de sortie unique : mastering (-14 LUFS, -1 dBTP), puis mux en AAC stéréo 48 kHz."""
+    master(raw_wav, "final_audio.wav")
+    mux(video, "final_audio.wav", out)
 
 
 def text_(c, s, x, y, size, fill):

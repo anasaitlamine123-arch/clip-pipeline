@@ -420,6 +420,5 @@ if __name__ == "__main__":
         sys.exit()
     render_video(draw, total, "ms_video.mp4")
     real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "ms_raw.wav", music_gain=0.26, duck=0.6)
-    master("ms_raw.wav", "ms_audio.wav", I=-15.0, TP=-1.2)
-    mux("ms_video.mp4", "ms_audio.wav", "whatif_drive2_improved.mp4")
+    finish("ms_video.mp4", "ms_raw.wav", "whatif_drive2_improved.mp4")
     print("done")

@@ -128,5 +128,5 @@ if __name__ == "__main__":
         sys.exit()
     render_video(draw, total, "sun_video.mp4")
     real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "sun_audio.wav")
-    mux("sun_video.mp4", "sun_audio.wav", "whatif_sun_final.mp4")
+    finish("sun_video.mp4", "sun_audio.wav", "whatif_sun_final.mp4")
     print("done")

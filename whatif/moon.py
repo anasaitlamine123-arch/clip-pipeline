@@ -419,5 +419,5 @@ if __name__ == "__main__":
         sys.exit()
     render_video(draw, total, "moon_video.mp4")
     real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "moon_audio.wav")
-    mux("moon_video.mp4", "moon_audio.wav", "whatif_moon_final.mp4")
+    finish("moon_video.mp4", "moon_audio.wav", "whatif_moon_final.mp4")
     print("done")

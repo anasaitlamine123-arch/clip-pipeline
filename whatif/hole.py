@@ -263,5 +263,5 @@ if __name__ == "__main__":
         sys.exit()
     render_video(draw, total, "hole_video.mp4")
     real_mix(voice, MUSIC[0], MUSIC[1], ev, total, "hole_audio.wav")
-    mux("hole_video.mp4", "hole_audio.wav", "whatif_hole_final.mp4")
+    finish("hole_video.mp4", "hole_audio.wav", "whatif_hole_final.mp4")
     print("done")
