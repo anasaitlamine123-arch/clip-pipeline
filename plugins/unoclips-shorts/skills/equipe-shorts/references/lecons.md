@@ -28,6 +28,17 @@
 - Producteur Short 01 (Terre arrêtée) : MP4 23,3 s, `qa.py --scene` PASS 11/11, −14,0 LUFS, 12 min en tout (rendu complet 30-35 s). Il a relevé les contradictions du brief (accroche ≠ script ligne 1, TEMPO vs 190 mots/min, nom de scène avec tirets) : règles de priorité ajoutées. `qa.py` mesure bien le true peak (`ebur128=peak=true`, ffmpeg l'imprime « dBFS »).
 - Limite du moteur : minutages de mots estimés, pas mesurés (décalage possible 0,1-0,3 s). Personne n'a écouté les Shorts : à faire par l'utilisateur avant le premier lot public.
 
+## 14 nov. 2026 : premier vrai lot (3 Shorts en anglais, publiés)
+- La barrière `publication` a **refusé deux fois** le Short 01 sur un défaut que `qa.py` ne voit pas : présent au lieu du futur (« reaches » pour une date à venir), puis chiffres à l'écran en avance sur la voix. Un « doute visuel = FAIL » est utile : le garder.
+- Cause des chiffres en avance : la scène lisait les lignes de voix avec un décalage d'un cran (numéros du brief mal alignés). Règle producteur : caler chaque chiffre sur le début du mot dit, vérifier sur une planche à 1 image/s.
+- Un fait daté (jour-lumière de Voyager le 18 nov. 2026) se dit au futur et se publie avant la date.
+- `check_video` reste « processing » plusieurs minutes après l'upload : réessayer avec pauses avant de passer en public.
+- Un message de producteur sur le niveau de musique peut être mal lu : « −32 dB » était un niveau absolu, pas l'écart à la voix. Toujours demander l'écart voix/musique mesuré sur le mix.
+- Le producteur n'écrase jamais un fichier de `renders/` : une correction donne `_v2`, `_v3`.
+- La veille du jour écrase `analyse/veille/<date>_<slug>.md` si le nom est identique : donner un slug différent par veille.
+- Débit réel mesuré des trois Shorts : 160 à 181 mots/min (TEMPO 1,16 à 1,22) ; la durée cible prime sur le TEMPO du brief.
+- Publiés : What If Everest (`lN8Mu5sic10`), All of Earth's Water (`T5hR0nq2Uy0`), How Slow Is the Speed of Light (`_VHsnWTUKF0`). Rien n'a été écouté.
+
 ## Temps mesurés
 - `veille.py` (3 hashtags, 24 vidéos, captions) : 21 s. `observe.py` : 5 s. `qa.py` : quelques secondes.
 - Rendu d'une scène What If de 20 s : 15 à 40 s (le dessin image par image est le goulot).

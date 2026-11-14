@@ -1,0 +1,463 @@
+{
+ "summary": {
+  "videos": 15,
+  "median_duration_s": 19,
+  "median_views": 1381,
+  "median_wpm": null,
+  "median_like_rate_pct": 0.9,
+  "title_with_question_pct": 7,
+  "title_with_hashtag_pct": 73,
+  "median_title_len": 50,
+  "top_hashtags": [
+   [
+    "#shorts",
+    15
+   ],
+   [
+    "#kaicenat",
+    9
+   ],
+   [
+    "#ishowspeed",
+    9
+   ],
+   [
+    "#funny",
+    6
+   ],
+   [
+    "#stream",
+    6
+   ],
+   [
+    "#colepalmer",
+    4
+   ],
+   [
+    "#amp",
+    3
+   ],
+   [
+    "#halloween",
+    3
+   ],
+   [
+    "#roblox",
+    3
+   ],
+   [
+    "#towerofhell",
+    3
+   ],
+   [
+    "#chained",
+    2
+   ],
+   [
+    "#streamer",
+    2
+   ]
+  ],
+  "top_title_openings": [
+   [
+    "kai didn’t buy",
+    1
+   ],
+   [
+    "kai’s fake nail",
+    1
+   ],
+   [
+    "kai cenat &",
+    1
+   ],
+   [
+    "speed is about",
+    1
+   ],
+   [
+    "\"no, i'm driving!\"",
+    1
+   ]
+  ]
+ },
+ "videos": [
+  {
+   "id": "VkWe30ASgC8",
+   "url": "https://www.youtube.com/shorts/VkWe30ASgC8",
+   "title": "Kai Didn’t Buy the Cat Costume 😂 #Shorts",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 8837,
+   "likes": 169,
+   "comments": null,
+   "duration": 9,
+   "upload_date": "20261104",
+   "age_days": 10,
+   "views_per_day": 884,
+   "outlier": 327.3,
+   "like_rate": 1.91,
+   "tags": [
+    "AMP",
+    "Halloween",
+    "Kai Cenat",
+    "livestream highlights",
+    "streamer clips"
+   ],
+   "description": "Kai wasn’t convinced by this Halloween costume 😭 From the AMP Halloween livestream: https://www.youtube.com/watch?v=SZA_mBnRNNc #KaiCenat #AMP #Halloween #Shorts"
+  },
+  {
+   "id": "r26WcssDYdQ",
+   "url": "https://www.youtube.com/shorts/r26WcssDYdQ",
+   "title": "Kai’s Fake Nail Goes Wrong 😭 #Shorts",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 3097,
+   "likes": 30,
+   "comments": null,
+   "duration": 17,
+   "upload_date": "20261104",
+   "age_days": 10,
+   "views_per_day": 310,
+   "outlier": 114.7,
+   "like_rate": 0.97,
+   "tags": [
+    "AMP",
+    "Halloween",
+    "Kai Cenat",
+    "funny streamer moments",
+    "livestream highlights"
+   ],
+   "description": "A fake nail fitting takes a painful turn for Kai 😭 From the AMP Halloween livestream: https://www.youtube.com/watch?v=SZA_mBnRNNc #KaiCenat #AMP #Halloween #Shorts"
+  },
+  {
+   "id": "oWL4NkUA9Y0",
+   "url": "https://www.youtube.com/shorts/oWL4NkUA9Y0",
+   "title": "Kai Cenat & Kevin Hart Roast Druski: \"Thomas The Train\" 😭 #shorts #kaicenat #druski",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 2820,
+   "likes": 25,
+   "comments": null,
+   "duration": 15,
+   "upload_date": "20261111",
+   "age_days": 3,
+   "views_per_day": 940,
+   "outlier": 104.44,
+   "like_rate": 0.89,
+   "tags": [
+    "clips",
+    "druski",
+    "funny",
+    "kai cenat",
+    "kevin hart",
+    "roast",
+    "shorts",
+    "stream",
+    "thomas the train",
+    "try not to laugh"
+   ],
+   "description": "\"Druski got the face and body build of Thomas the Train\" and then they pulled up the picture 😭 You can't unsee it.\n\nClip from \"Kai Cenat, Druski & Kevin Hart TRY NOT TO LAUGH Challenge!\" (Kai Cenat Live): https://www.youtube.com/watch?v=bzm-osByTq8\n\nMusic: Sevag H - Roxbury / Music provided by NoCopyrightSounds / Free Download/Stream: http://ncs.io/roxbury\nSound effects: Mixkit and Pixabay free licences.\n\n#shorts #kaicenat #druski #kevinhart #trynottolaugh #funny #stream"
+  },
+  {
+   "id": "FX5YCrjMWfw",
+   "url": "https://www.youtube.com/shorts/FX5YCrjMWfw",
+   "title": "Speed Is About To CRASH OUT In Tower Of Hell 😭 #shorts #ishowspeed #kaicenat",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 2652,
+   "likes": 16,
+   "comments": null,
+   "duration": 19,
+   "upload_date": "20261110",
+   "age_days": 4,
+   "views_per_day": 663,
+   "outlier": 98.22,
+   "like_rate": 0.6,
+   "tags": [
+    "clips",
+    "funny",
+    "ishowspeed",
+    "kai cenat",
+    "roblox",
+    "shorts",
+    "speed",
+    "stream",
+    "tower of hell"
+   ],
+   "description": "\"This game has been playing with my emotions for three hours\" 😭\n\nClip from the IShowSpeed x Kai Cenat Tower of Hell stream (\"The Video Ends When Speed & Kai Beat Tower Of Hell\", uploaded by Live Speedy): https://www.youtube.com/watch?v=XRJOAv_7qnY\n\nMusic and sound effects: Mixkit free licence.\n\n#shorts #ishowspeed #kaicenat #roblox #towerofhell #funny #stream"
+  },
+  {
+   "id": "VMLyoi5I2Ow",
+   "url": "https://www.youtube.com/shorts/VMLyoi5I2Ow",
+   "title": "\"NO, I'M DRIVING!\" Speed & Kai Fight Over Who's In Charge 😭 #shorts #ishowspeed #kaicenat",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1904,
+   "likes": 7,
+   "comments": null,
+   "duration": 19,
+   "upload_date": "20261111",
+   "age_days": 3,
+   "views_per_day": 635,
+   "outlier": 70.52,
+   "like_rate": 0.37,
+   "tags": [
+    "chained together",
+    "clips",
+    "funny",
+    "ishowspeed",
+    "kai cenat",
+    "shorts",
+    "speed",
+    "stream"
+   ],
+   "description": "Chained together and still arguing about who's driving 😭\n\nClip from \"I Spent 12 Hours Chained Together With IShowSpeed!\" (Kai Cenat Live): https://www.youtube.com/watch?v=G1IOeIs41dU\n\nMusic: Sevag H - Roxbury / Music provided by NoCopyrightSounds / Free Download/Stream: http://ncs.io/roxbury\nSound effects: Mixkit and Pixabay free licences.\n\n#shorts #ishowspeed #kaicenat #chained #funny #stream"
+  },
+  {
+   "id": "y0NE_aobn2Y",
+   "url": "https://www.youtube.com/shorts/y0NE_aobn2Y",
+   "title": "Kai Says “You Know the Rules” 😂 #Shorts",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1680,
+   "likes": 30,
+   "comments": null,
+   "duration": 21,
+   "upload_date": "20261104",
+   "age_days": 10,
+   "views_per_day": 168,
+   "outlier": 62.22,
+   "like_rate": 1.79,
+   "tags": [
+    "AMP",
+    "Halloween",
+    "Kai Cenat",
+    "livestream highlights",
+    "streamer reactions"
+   ],
+   "description": "One last-minute Halloween party request gets shut down fast 😂 From the AMP Halloween livestream: https://www.youtube.com/watch?v=SZA_mBnRNNc #KaiCenat #AMP #Halloween #Shorts"
+  },
+  {
+   "id": "53JXmg44W9o",
+   "url": "https://www.youtube.com/shorts/53JXmg44W9o",
+   "title": "Speed Says His 3-Year-Old Brother Is Better Than Kai 😭 #shorts #ishowspeed #kaicenat",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1552,
+   "likes": 5,
+   "comments": null,
+   "duration": 27,
+   "upload_date": "20261110",
+   "age_days": 4,
+   "views_per_day": 388,
+   "outlier": 57.48,
+   "like_rate": 0.32,
+   "tags": [
+    "clips",
+    "funny",
+    "ishowspeed",
+    "kai cenat",
+    "roblox",
+    "shorts",
+    "speed",
+    "stream",
+    "tower of hell"
+   ],
+   "description": "\"My 3-year-old little brother can play Roblox better than you\" 😭\n\nClip from the IShowSpeed x Kai Cenat Tower of Hell stream (\"The Video Ends When Speed & Kai Beat Tower Of Hell\", uploaded by Live Speedy): https://www.youtube.com/watch?v=XRJOAv_7qnY\n\nMusic: Sevag H - Roxbury / Music provided by NoCopyrightSounds / Free Download/Stream: http://ncs.io/roxbury\nSound effects: Mixkit and Pixabay free licences.\n\n#shorts #ishowspeed #kaicenat #roblox #towerofhell #funny #stream"
+  },
+  {
+   "id": "GI_WtENLzuk",
+   "url": "https://www.youtube.com/shorts/GI_WtENLzuk",
+   "title": "Speed Started Complaining… Then His Dad Called 😭",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1381,
+   "likes": 26,
+   "comments": null,
+   "duration": 38,
+   "upload_date": "20261105",
+   "age_days": 9,
+   "views_per_day": 153,
+   "outlier": 51.15,
+   "like_rate": 1.88,
+   "tags": [
+    "Cole Palmer",
+    "FC 26",
+    "IShowSpeed",
+    "YouTube Shorts",
+    "funny moments",
+    "streamer clips"
+   ],
+   "description": "The match gets tense, then Speed’s dad calls at the worst possible moment. #ishowspeed #colepalmer #shorts #streamer\n\nSource VOD: https://www.youtube.com/watch?v=L6S9Vb3RLy4"
+  },
+  {
+   "id": "lVjxkW_FX1Y",
+   "url": "https://www.youtube.com/shorts/lVjxkW_FX1Y",
+   "title": "Speed Offered Cole Palmer His Own Ice 🧊",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1350,
+   "likes": 18,
+   "comments": null,
+   "duration": 39,
+   "upload_date": "20261105",
+   "age_days": 9,
+   "views_per_day": 150,
+   "outlier": 50.0,
+   "like_rate": 1.33,
+   "tags": [
+    "Cole Palmer",
+    "IShowSpeed",
+    "YouTube Shorts",
+    "football",
+    "funny moments",
+    "streamer clips"
+   ],
+   "description": "Cole Palmer had questions when Speed mentioned his own ice. #ishowspeed #colepalmer #shorts #streamer\n\nSource VOD: https://www.youtube.com/watch?v=L6S9Vb3RLy4"
+  },
+  {
+   "id": "DaAo99T6jdI",
+   "url": "https://www.youtube.com/shorts/DaAo99T6jdI",
+   "title": "Cole Palmer Went 10–0 Up… Speed Still Wouldn’t Quit 😭",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1381,
+   "likes": 19,
+   "comments": null,
+   "duration": 48,
+   "upload_date": "20261105",
+   "age_days": 9,
+   "views_per_day": 153,
+   "outlier": 51.15,
+   "like_rate": 1.38,
+   "tags": [
+    "Cole Palmer",
+    "FC 26",
+    "IShowSpeed",
+    "Ohio meme",
+    "YouTube Shorts",
+    "streamer clips"
+   ],
+   "description": "Cole Palmer’s 10–0 lead did not break Speed’s Ohio spirit. #ishowspeed #colepalmer #ohio #shorts\n\nSource VOD: https://www.youtube.com/watch?v=L6S9Vb3RLy4"
+  },
+  {
+   "id": "cdkE3VkkGzI",
+   "url": "https://www.youtube.com/shorts/cdkE3VkkGzI",
+   "title": "Chained Together With Speed… \"It's Time To Sleep, Bro\" 😭 #shorts #ishowspeed #kaicenat",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1203,
+   "likes": 5,
+   "comments": null,
+   "duration": 17,
+   "upload_date": "20261111",
+   "age_days": 3,
+   "views_per_day": 401,
+   "outlier": 44.56,
+   "like_rate": 0.42,
+   "tags": [
+    "chained together",
+    "clips",
+    "funny",
+    "ishowspeed",
+    "kai cenat",
+    "shorts",
+    "speed",
+    "stream"
+   ],
+   "description": "\"If this is how you're gonna be acting bro, it's time to sleep\" 😭\n\nClip from \"I Spent 12 Hours Chained Together With IShowSpeed!\" (Kai Cenat Live): https://www.youtube.com/watch?v=G1IOeIs41dU\n\nMusic: prodBigMike!, GlitchCat - whatdoyousee / Music provided by NoCopyrightSounds / Free Download/Stream: http://ncs.io/whatdoyousee\nSound effects: Mixkit and Pixabay free licences.\n\n#shorts #ishowspeed #kaicenat #chained #funny #stream"
+  },
+  {
+   "id": "BGR7DB-2f6U",
+   "url": "https://www.youtube.com/shorts/BGR7DB-2f6U",
+   "title": "Speed Demands a 6-Month Rematch With Cole Palmer 😭",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1175,
+   "likes": 21,
+   "comments": null,
+   "duration": 40,
+   "upload_date": "20261105",
+   "age_days": 9,
+   "views_per_day": 131,
+   "outlier": 43.52,
+   "like_rate": 1.79,
+   "tags": [
+    "Cole Palmer",
+    "FC 26",
+    "IShowSpeed",
+    "YouTube Shorts",
+    "rematch",
+    "streamer clips"
+   ],
+   "description": "Speed promises he’ll get in the lab and come back for a rematch. #ishowspeed #colepalmer #rematch #shorts\n\nSource VOD: https://www.youtube.com/watch?v=L6S9Vb3RLy4"
+  },
+  {
+   "id": "xpsOsPy4xMo",
+   "url": "https://www.youtube.com/shorts/xpsOsPy4xMo",
+   "title": "Can You Find the ODD ONE? 👀🔍 #Shorts",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 1101,
+   "likes": 7,
+   "comments": 1,
+   "duration": 17,
+   "upload_date": "20261102",
+   "age_days": 12,
+   "views_per_day": 92,
+   "outlier": 40.78,
+   "like_rate": 0.64,
+   "tags": [
+    "brain teaser",
+    "challenge",
+    "odd one out",
+    "shorts",
+    "visual puzzle"
+   ],
+   "description": "One symbol is different... can you find it before the timer ends? 🔍⏳\nTell us your answer in the comments!\n\nOriginal visual challenge with chill music.\n#Shorts #BrainTeaser #OddOneOut #Challenge"
+  },
+  {
+   "id": "hSwnsGBYyGk",
+   "url": "https://www.youtube.com/shorts/hSwnsGBYyGk",
+   "title": "\"Tell Me Your Favorite Color\" 😭 Speed In Tower Of Hell #shorts #ishowspeed #kaicenat",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 876,
+   "likes": 6,
+   "comments": null,
+   "duration": 16,
+   "upload_date": "20261110",
+   "age_days": 4,
+   "views_per_day": 219,
+   "outlier": 32.44,
+   "like_rate": 0.68,
+   "tags": [],
+   "description": "Speed loses it in Tower of Hell 😭\n\nClip from the IShowSpeed x Kai Cenat Tower of Hell stream (\"The Video Ends When Speed & Kai Beat Tower Of Hell\", uploaded by Live Speedy): https://www.youtube.com/watch?v=XRJOAv_7qnY\n\nMusic: prodBigMike!, GlitchCat - whatdoyousee / Music provided by NoCopyrightSounds / Free Download/Stream: http://ncs.io/whatdoyousee\nSound effects: Mixkit and Pixabay free licences.\n\n#shorts #ishowspeed #kaicenat #roblox #towerofhell #funny #stream"
+  },
+  {
+   "id": "Q6kiqOu4sA8",
+   "url": "https://www.youtube.com/shorts/Q6kiqOu4sA8",
+   "title": "PICK A DOOR 🚪 Only ONE Has Treasure! #Shorts",
+   "channel": "UNOCLIPS",
+   "followers": 27,
+   "views": 527,
+   "likes": 2,
+   "comments": 2,
+   "duration": 17,
+   "upload_date": "20261102",
+   "age_days": 12,
+   "views_per_day": 44,
+   "outlier": 19.52,
+   "like_rate": 0.38,
+   "tags": [
+    "3 doors",
+    "interactive challenge",
+    "pick a door",
+    "shorts",
+    "treasure"
+   ],
+   "description": "3 doors. Only 1 treasure. 🚪💎\nWhich door would YOU pick? Comment before the reveal!\n\nOriginal interactive animated challenge with chill music.\n#Shorts #PickADoor #Challenge #Gaming"
+  }
+ ]
+}

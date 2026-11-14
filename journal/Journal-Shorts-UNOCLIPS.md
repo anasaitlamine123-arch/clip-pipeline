@@ -4,6 +4,15 @@ Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaqu
 
 ---
 
+## 2026-11-14 (short-03, everest-pressure) : PUBLIC
+
+- `renders/2026-11-14_everest-pressure_03.mp4` : qa.py PASS (29,1 s ; -14,0 LUFS ; TP -3,9 dBFS ; planche lue).
+- Chaîne `UCiqwtYd7L72hpsLVSa9NqIQ` vérifiée ; pas de doublon.
+- Upload privé `lN8Mu5sic10` puis `update_video` public (brief `publier: public`) ; `recent_uploads` confirme public. URL https://www.youtube.com/watch?v=lN8Mu5sic10
+- Détail : `renders/2026-11-14_everest-pressure_03.publish.md`. Non écouté : musique, voix, bruitages.
+
+---
+
 ## 2026-11-13
 
 ### Plugin YouTube Studio Publisher
