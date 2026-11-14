@@ -1,0 +1,9 @@
+MESURE APPROXIMATIVE (energie RMS, pas une ecoute)
+MOTS : 7/90 detectes (8 %). Non detectes : if @ 0.75, the @ 0.91, Moon @ 1.12, never @ 1.37, changed @ 1.67, shape? @ 2.08, It @ 2.72, can't, @ 2.91, not @ 3.34, with @ 3.60, its @ 3.92, orbit. @ 4.17, But @ 4.60, imagine @ 4.86, it @ 5.36, could. @ 5.55, now, @ 6.73, Moon @ 7.39, cycles @ 7.76, from @ 8.28, new @ 8.65, to @ 8.95, full @ 9.18, about @ 9.55, every @ 10.00, 29.5 @ 10.44, days. @ 10.82, Half @ 11.55, of @ 11.84, it @ 12.01, is @ 12.19, always @ 12.37, lit @ 12.77, by @ 13.00, the @ 13.18, Sun. @ 13.41, We @ 13.69, only @ 13.86, see @ 14.15, the @ 14.39, changing @ 14.62, part. @ 15.13, calendars @ 16.02, keep @ 16.52, count @ 16.78, with @ 17.09, that @ 17.34, cycle. @ 17.60, Islamic @ 18.59, calendar @ 19.27, uses @ 20.02, 12 @ 20.45, moon @ 20.71, months, @ 21.14, so @ 21.79, its @ 22.06, year @ 22.40, is @ 22.83, only @ 23.09, 354 @ 23.52, or @ 23.86, 355 @ 24.13, days. @ 24.47, changing @ 25.44, shape @ 25.97, means @ 26.32, no @ 26.67, monthly @ 26.85, clock @ 27.32, in @ 27.67, the @ 27.85, sky. @ 28.09, Would @ 28.68, you @ 28.89, still @ 29.04, know @ 29.26, what @ 29.44, month @ 29.62, it @ 29.84, is, @ 29.95, by @ 30.28, looking @ 30.39, up? @ 30.68.
+BRUITAGES :
+  whoosh-medium-medium @ 0.10 -> pic a 0.03 (ecart -0.07 s) ; tenu oui
+  impact-deep-hard @ 4.86 -> pic a 4.71 (ecart -0.15 s) ; tenu non
+  time-clock @ 6.38 -> pic a 6.30 (ecart -0.08 s) ; tenu oui
+  shimmer-long-soft @ 28.68 -> pic a 28.67 (ecart -0.01 s) ; tenu non
+ECART MEDIAN MOTS : +0.010 s
+Limite : mesure d'energie, pas d'ecoute ; les mots tres proches peuvent se confondre. Ne verifie pas la correspondance exacte sous-titre affiche / mot (l'image n'est pas lue).

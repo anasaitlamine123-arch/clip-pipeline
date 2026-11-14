@@ -8,7 +8,8 @@ description: End-to-end fast pipeline to turn ONE long YouTube video (stream, po
 Built from the first run (Jamal pizza Shorts, 2026-11-08). The reusable code lives in `scripts/`; the lessons in `references/lessons.md`. Read the lessons once at the start: every line there cost real time the first time.
 
 ## Rules that never change
-- Everything for a job goes on the USB key under `D:\CLAUDE_SETUP\CLIPS\<job-name>\` (the user does not want Claude files on the PC). Run Python with `PYTHONPATH=D:\CLAUDE_SETUP\tools\pylibs` (numpy, yt-dlp, google libs live there).
+- Work in `D:\CLAUDE_SETUP\CLIPS\<job-name>\` if drive D: exists, otherwise in `C:\Users\Anas Ait Lamine\clip-pipeline\jobs\<job-name>\clip\` (13 Nov 2026 decision: everything lives in the repo; the USB key is optional). Set `PYTHONPATH=D:\CLAUDE_SETUP\tools\pylibs` only if that folder exists (numpy, yt-dlp, google libs live there); otherwise use the PC's Python.
+- `assets/sfx_real` is NOT in the repo (checked 14 Nov 2026) and mode clip has never run end to end: the real SFX files must be supplied there before the first clip job, otherwise stop and say so instead of using other sounds.
 - Never delete a clip, source or render without the user naming the files. Keep old versions in `out\old\`.
 - Captions and hook text are in English. Chat with the user in French.
 - Upload private first. Public only when the user says so, and then set it in YouTube Studio (see step 8).

@@ -39,19 +39,21 @@ Limites : <ce qui n'a pas pu être mesuré : TikTok, musique exacte, etc.>
 # Brief short-NN
 job: <AAAA-MM-JJ-slug>
 mode: code | clip   (code = défaut : vidéo originale générée ; clip = seulement si l'utilisateur ou la veille nomme une vidéo longue à découper)
-fiche: analyse/fiches/<...>.md
+fiche: analyse/fiches/<...>.md   (OBLIGATOIRE, jamais « aucune » : sans fiche, l'analyste en écrit une d'abord)
 concept: <une phrase>
-accroche (0-2 s, mot pour mot): <phrase>   (identique à la ligne 1 du script ; s'il y a un écart, le script prime)
+accroche (0-2 s, mot pour mot): <phrase dite> | texte affiché en grand: <mots à l'écran dès 0 s>   (OBLIGATOIRE, les deux non vides ; la phrase dite est identique à la ligne 1 du script ; s'il y a un écart, le script prime)
 durée cible: <s>  (Shorts : 20 à 45 s ; jamais plus de 60)
+rythme: aucun plan fixe > 1,5 s   (OBLIGATOIRE : l'image change, bouge ou zoome au moins toutes les 1,5 s)
 script (anglais, une ligne par phrase de voix, avec les chiffres vérifiés + source):
   1. ...
+fin: <question ou appel à commenter, mot pour mot ; dite ET affichée jusqu'à la dernière image>   (OBLIGATOIRE, non vide ; c'est la dernière ligne du script)
 voix: <voix Edge>, TEMPO <x> (cible <x> mots/min)
 image: <forme : simulation | comparaison | échelle | chronologie | transformation | voyage ; éléments>
 sous-titres: <style de la fiche ; mot(s) en couleur>
-musique: <morceau du catalogue> + raison ; niveau : environ 12 dB sous la voix (le producteur règle le gain par mesure, pas de gain fixe)
+musique: <morceau du catalogue> + raison ; music_gain: auto
 bruitages: <ids autorisés> aux moments <mots/instants>
 scène: <chemin de la scène ; rempli par le producteur à la fin, lu par publication pour `qa.py --scene`>
-mp4: <chemin absolu dans renders/ ; rempli par le producteur>
+mp4: <chemin absolu dans renders/, écrit avec des barres obliques (C:/Users/.../renders/x.mp4) ; rempli par le producteur>
 source (mode clip): <URL + moments> ; crédit à mettre
 public: made_for_kids: oui|non ; contains_synthetic_media: oui|non
 publier: public | prive
@@ -60,4 +62,4 @@ hashtags: <3 à 5>
 originalité: <ce qui diffère des références>
 ```
 
-Règles : un seul gros moment par Short ; accroche dans les 2 premières secondes ; faits vérifiés (une conséquence incertaine = « could / might ») ; pas de fausse précision.
+Règles : un brief où `accroche` (dite + affichée), `fin`, `rythme` ou `fiche` est vide ou « aucune » est refusé par le producteur et renvoyé à l'analyste ; un seul gros moment par Short ; accroche dans les 2 premières secondes ; faits vérifiés (une conséquence incertaine = « could / might ») ; pas de fausse précision.

@@ -23,3 +23,7 @@ __pycache__/
 
 # Archive of PC work: versioned on purpose
 !archive/**
+
+# Remotion : dépendances et sorties de test
+remotion/node_modules/
+remotion/out/

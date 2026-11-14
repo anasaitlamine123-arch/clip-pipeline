@@ -1,6 +1,6 @@
 # Workflow UNOCLIPS (mis à jour le 14 nov. 2026)
 
-**L'utilisateur écrit une phrase** (par exemple « fais 5 Shorts what if sur l'espace »). Le directeur (la session principale) lance le skill `equipe-shorts` : l'équipe de 3 agents fait le reste. Détails : `plugins/unoclips-shorts/skills/equipe-shorts/SKILL.md` et `plugins/unoclips-shorts/ROLES.md`.
+**L'utilisateur écrit une phrase** (par exemple « fais 5 Shorts what if sur l'espace »). Le directeur (la session principale) lance le skill `equipe-shorts` : l'équipe de 5 agents fait le reste. Boucle : analyste → producteur (v1) → verification + utilisateur en parallèle → producteur (une révision, v2) → publication. Détails : `plugins/unoclips-shorts/skills/equipe-shorts/SKILL.md` et `plugins/unoclips-shorts/ROLES.md`.
 
 ## Les étapes (faites par l'équipe)
 1. **Veille** (`analyste`) : `veille.py` + `observe.py` → fiche de format dans `analyse/fiches/`, N briefs dans `jobs/<job>/`.

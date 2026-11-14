@@ -1,22 +1,28 @@
-# Équipe Shorts UNOCLIPS : 3 agents qui travaillent en même temps
+# Équipe Shorts UNOCLIPS : 5 agents qui travaillent en même temps
 
-Une phrase de l'utilisateur → plusieurs Shorts publiés. Mode d'emploi complet : skill `equipe-shorts` (`skills/equipe-shorts/SKILL.md`). Mise à jour du 14 nov. 2026 : l'agent `qualite` est remplacé par un contrôle intégré à `publication` (copie dans `archive/agents/qualite.md`) et un agent `analyste` est ajouté (voir « Ce qui a changé »).
+Une phrase de l'utilisateur → plusieurs Shorts publiés. Mode d'emploi complet : skill `equipe-shorts` (`skills/equipe-shorts/SKILL.md`). Mise à jour du 14 nov. 2026 (deux agents ajoutés ensuite : `verification` et `utilisateur`) : l'agent `qualite` est remplacé par un contrôle intégré à `publication` (copie dans `archive/agents/qualite.md`) et un agent `analyste` est ajouté (voir « Ce qui a changé »).
 
 ```
  DIRECTEUR (session principale) : lit la phrase, lance, relit, rend compte
         |
-   analyste (sonnet) ──► fiche de format + N briefs
+   analyste (haiku, high) ──► fiche de format + N briefs
                               |
               producteur ×N en parallèle (sonnet, 3 au plus) ──► un MP4 chacun
                               |
-              publication ×N (haiku), lancée dès qu'un MP4 est prêt ──► Short public
+              verification (haiku, low) ──► mesures + liste de ce à refaire (retour au producteur)
+                              |
+              utilisateur (haiku, high) ──► regard d'un spectateur : rétention, hook
+                              |
+              publication ×N (haiku, low), lancée dès qu'un MP4 est prêt ──► Short public
 ```
 
 | Agent | But unique | Fichier |
 |---|---|---|
 | `analyste` | Voir ce qui marche (chiffres + images), écrire la recette et les briefs | `agents/analyste.md` |
 | `producteur` | Fabriquer UN Short fini à partir d'un brief | `agents/producteur.md` |
-| `publication` | Contrôle mesuré indépendant, texte, upload, vérification | `agents/publication.md` |
+| `verification` | Analyse mesurée d'un Short rendu (image, son, rythme), liste exacte de ce que le producteur doit refaire ; ne modifie rien | `agents/verification.md` |
+| `utilisateur` | Regarde le Short comme un spectateur moyen, dit où il swipe et ce qui ferait rester ; ne modifie rien | `agents/utilisateur.md` |
+| `publication` | Contrôle mesuré indépendant (`qa.py`), texte, upload, vérification | `agents/publication.md` |
 
 ## Pourquoi ils travaillent vraiment en même temps
 - Un producteur par brief, chacun dans son dossier (`jobs/<job>/short-NN/`) : pas de collision de fichiers.
@@ -33,8 +39,11 @@ Une phrase de l'utilisateur → plusieurs Shorts publiés. Mode d'emploi complet
 ## Modèles
 | Tâche | Modèle |
 |---|---|
-| Veille, fiche, briefs, scène de rendu, montage | Sonnet 5.5 |
-| Contrôle, titres, description, hashtags, upload | Haiku 5.5 |
+| Scène de rendu, montage (`producteur`) | Sonnet 5.5, effort high |
+| Veille, fiche, briefs (`analyste`) | Haiku 5.5, effort high |
+| Mesures et liste à refaire (`verification`) | Haiku 5.5, effort low |
+| Regard de spectateur (`utilisateur`) | Haiku 5.5, effort high |
+| Contrôle, titres, description, hashtags, upload (`publication`) | Haiku 5.5, effort low |
 | Directeur | modèle de la session (Sonnet) |
 | Audit hebdomadaire du code (`ponytail-audit`, `ponytail-debt`, `ponytail-gain`) | Sonnet 5.5, une fois par semaine |
 

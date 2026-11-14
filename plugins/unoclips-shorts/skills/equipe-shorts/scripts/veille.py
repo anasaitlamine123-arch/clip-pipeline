@@ -80,7 +80,7 @@ def fetch_words(url):
     if not url:
         return [], "none"
     status = "error"
-    for wait in (0, 6, 20):
+    for wait in (0, 20, 60, 120):  # shortcut: up to 200 s per video on persistent 429, lower --hooks-top if too slow
         time.sleep(wait)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})

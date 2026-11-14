@@ -1,3 +1,5 @@
+Ce journal est une archive. Le journal de référence est C:\Users\Anas Ait Lamine\Documents\Obsidian Vault\CLAUDE\Journal Shorts UNOCLIPS.md. Ne plus écrire ici.
+
 # Journal Claude : Shorts UNOCLIPS
 
 Chaîne : UNOCLIPS (`UCiqwtYd7L72hpsLVSa9NqIQ`). Règle de l'utilisateur : chaque action importante est notée ici. Les entrées les plus récentes sont en haut.

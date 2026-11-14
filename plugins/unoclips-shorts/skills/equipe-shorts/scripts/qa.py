@@ -2,11 +2,12 @@
 """qa.py - measured quality gate for one Short. Exit code 0 = PASS, 1 = FAIL. Read-only on the video.
 
     python qa.py renders/whatif_sun_final_14LUFS.mp4 [--lufs -14] [--tp -1.0] [--max-dur 60]
-                 [--scene whatif/sun.py] [--no-sheet]
+                 [--scene whatif/sun.py] [--brief jobs/<job>/short-01.brief.md] [--max-still 2.0] [--max-static 0.45] [--no-sheet]
 
 Checks: 1080x1920, fps, H.264 + AAC stereo 48 kHz, duration, integrated loudness (+/-1 LU),
-true peak, silences inside the voice, black first frame, banned SFX ids in the scene code.
-Also writes a contact sheet (one frame per 2 s) to <video>_qa/sheet.png for the eyes.
+true peak, silences inside the voice, black first frame, banned SFX ids in the scene code,
+motion (longest frozen shot, share of frozen frames), and with --brief: the brief's `mp4:`/`scène:` paths.
+Also writes a contact sheet (one frame per 2 s) to <video>_qa/sheet.png and the full report to <video>_qa/qa.txt.
 It cannot listen: loudness numbers are not a verdict on taste.
 """
 import argparse, json, re, subprocess, sys
@@ -15,6 +16,9 @@ from pathlib import Path
 # SFX families the user banned (8 Nov and 11 Nov 2026) - "ai slop" sounds.
 _ID = re.compile(r'["\']([a-z][\w.-]*)["\']', re.I)
 _BAD = re.compile(r"(?:^|[-_.])(sting|riser|boom|wow|boing|hit|airhorn)(?:$|[-_.])|air[-_]horn|whoosh[-_]up|reverse-whoosh", re.I)
+
+
+HERE = Path(__file__).resolve().parents[5]  # repo root (scripts > equipe-shorts > skills > unoclips-shorts > plugins > repo)
 
 
 def banned_sfx(text):
@@ -36,6 +40,29 @@ def probe(path):
     return v, a, float(j["format"]["duration"]), float(n) / float(d)
 
 
+def check_brief(path):
+    """(ok, label, detail) list for a brief's `mp4:` / `scène:` lines. Splits on \n only: str.splitlines would cut at \r and \x0c."""
+    out, mp4s = [], []
+    text = Path(path).read_bytes().decode("utf-8", "replace")  # not read_text: it turns a lone CR into a newline
+    for line in text.split("\n"):
+        m = re.match(r"\s*[-*]?\s*(mp4|sc[eè]ne)\s*:(.*)$", line.rstrip("\r"), re.I)
+        if not m:
+            continue
+        key, raw = m.group(1).lower(), m.group(2).strip()
+        if key == "mp4":
+            mp4s.append(raw)
+        val = re.sub(r"\s+\(.*\)\s*$", "", raw)  # drop a trailing "(comment)"
+        if key.startswith("sc") and (not val or val.lower().startswith("aucune")):
+            continue
+        bad = [f"\\x{ord(c):02x}" for c in val if ord(c) < 32]
+        if bad:
+            out.append((False, f"brief {key} : caractère de contrôle", f"{' '.join(bad)} dans {val!r}"))
+        elif not (Path(val).is_file() or (HERE / val).is_file()):  # relative paths: cwd, then repo root
+            out.append((False, f"brief {key} : fichier existe", f"introuvable : {val}"))
+    out.append((len(mp4s) <= 1, "brief : une seule ligne mp4:", f"{len(mp4s)} lignes" if len(mp4s) > 1 else "ok"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -43,6 +70,9 @@ def main():
     ap.add_argument("--tp", type=float, default=-1.0)
     ap.add_argument("--max-dur", type=float, default=60.0)
     ap.add_argument("--scene")
+    ap.add_argument("--brief")
+    ap.add_argument("--max-still", type=float, default=2.0)
+    ap.add_argument("--max-static", type=float, default=0.45)
     ap.add_argument("--no-sheet", action="store_true")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
@@ -74,6 +104,20 @@ def main():
         chk(not inner, "pas de silence > 0,8 s au milieu", f"à {', '.join(f'{t:.1f}s' for t in inner)}" if inner else "ok")
     blk = run(["ffmpeg", "-hide_banner", "-nostats", "-t", "1", "-i", str(vid), "-vf", "blackdetect=d=0.1:pix_th=0.1", "-an", "-f", "null", "-"]).stderr
     chk("black_start:0" not in blk, "première image non noire")
+    fz = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(vid), "-vf", "freezedetect=n=0.001:d=0.5", "-an", "-f", "null", "-"]).stderr
+    starts = [float(x) for x in re.findall(r"freeze_start: (-?\d+\.?\d*)", fz)]
+    durs = [float(x) for x in re.findall(r"freeze_duration: (-?\d+\.?\d*)", fz)]
+    freezes = [(t, durs[i] if i < len(durs) else dur - t) for i, t in enumerate(starts)]  # unmatched last start = still until the end
+    longest, share = max((d for _, d in freezes), default=0.0), sum(d for _, d in freezes) / dur
+    long = [f"{t:.1f}-{t + d:.1f}s" for t, d in freezes if d > a.max_still]
+    chk(longest <= a.max_still, f"plus long plan fixe <= {a.max_still:g}s", f"{longest:.1f}s" + (f" ({', '.join(long)})" if long else ""))
+    chk(share <= a.max_static, f"part d'images fixes <= {a.max_static:g}", f"{share:.2f}" + (f" (plans fixes : {', '.join(f'{t:.1f}-{t + d:.1f}s' for t, d in freezes)})" if share > a.max_static else ""))
+    if a.brief:
+        bp = Path(a.brief)
+        if bp.is_file():
+            res.extend(check_brief(bp))
+        else:
+            chk(False, "brief lisible", f"introuvable : {a.brief}")
     if a.scene:
         sp = Path(a.scene)
         if not sp.is_file():
@@ -82,16 +126,18 @@ def main():
             txt = sp.read_text(encoding="utf-8", errors="replace")
             bad = banned_sfx(txt)
             chk(not bad, "aucun bruitage interdit dans la scène", ", ".join(bad) if bad else "ok")
+    out = vid.with_name(vid.stem + "_qa")
+    out.mkdir(exist_ok=True)
+    lines = []
     if not a.no_sheet:
-        out = vid.with_name(vid.stem + "_qa")
-        out.mkdir(exist_ok=True)
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-vf", "fps=1/2,scale=270:480,tile=5x2", "-frames:v", "1", str(out / "sheet.png")])
-        print(f"planche d'images : {out / 'sheet.png'}")
+        lines.append(f"planche d'images : {out / 'sheet.png'}")
 
-    for ok, label, detail in res:
-        print(f"{'PASS' if ok else 'FAIL'}  {label}  {detail}")
+    lines += [f"{'PASS' if ok else 'FAIL'}  {label}  {detail}" for ok, label, detail in res]
     ok_all = all(r[0] for r in res)
-    print("RESULT:", "PASS" if ok_all else "FAIL")
+    lines.append("RESULT: " + ("PASS" if ok_all else "FAIL"))
+    print("\n".join(lines))
+    (out / "qa.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sys.exit(0 if ok_all else 1)
 
 

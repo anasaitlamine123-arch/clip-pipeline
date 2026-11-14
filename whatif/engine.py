@@ -140,6 +140,9 @@ def draw_caption(c, chunks, t, y=1390, size=104):
             break
 
 
+TOOL_WORDS = {"a", "an", "the", "of", "to", "in", "on", "at", "and", "or", "for", "with", "is", "are", "was", "its"}
+
+
 def phrase_chunks(words, max_words=5, max_chars=24):
     """Group one line's words into small meaning units (2-5 words), breaking after punctuation."""
     out, cur = [], []
@@ -154,6 +157,10 @@ def phrase_chunks(words, max_words=5, max_chars=24):
             cur = []
     if cur:
         out.append(cur)
+    for i in range(len(out) - 1):  # never end a group on a function word: carry it to the next group
+        g = out[i]
+        while len(g) > 1 and g[-1][0].lower() in TOOL_WORDS:
+            out[i + 1] = [g.pop()] + out[i + 1]
     if len(out) > 1 and len(out[-1]) == 1:  # no lonely last word
         merged = out[-2] + out[-1]
         if len(merged) <= max_words + 1 and sum(len(x[0]) + 1 for x in merged) <= max_chars + 6:
@@ -224,15 +231,19 @@ def text_(c, s, x, y, size, fill):
     text(c, s, x, y, size, fill=fill, stroke=(0, 0, 0), sw=size * 0.14)
 
 
-def top_chip(c, label="WHAT IF?"):
+SAFE_TOP, SAFE_BOTTOM, SAFE_RIGHT = 250, 1580, 960  # Shorts UI covers the rest; not yet enforced by scenes or qa.py
+
+
+def top_chip(c, label="WHAT IF?", y=70):  # y=260 puts it in the safe zone, once scene titles are moved
     c.set_source_rgba(1, 0.85, 0.1, 1)
-    rounded_rect(c, 40, 70, 250, 84, 24)
+    rounded_rect(c, 40, y, 250, 84, 24)
     c.fill()
-    text(c, label, 165, 134, 60, fill=(0.08, 0.05, 0.15), sw=0)
+    text(c, label, 165, y + 64, 60, fill=(0.08, 0.05, 0.15), sw=0)
 
 
 # ---------------- sfx / audio synthesis ----------------
-def render_video(draw, total, out_mp4, fps_total=None):
+def render_video(draw, total, out_mp4, fps_total=None, push=0.0):
+    """push>0 (new scenes: 0.04): slow breathing zoom about the centre, so no shot is ever static."""
     cv = Canvas()
     pipe = FFPipe(out_mp4)
     n = int(total * FPS)
@@ -242,7 +253,14 @@ def render_video(draw, total, out_mp4, fps_total=None):
         c.set_operator(cairo.OPERATOR_OVER)
         c.set_source_rgb(0, 0, 0)
         c.paint()
+        c.save()
+        if push:
+            s = 1 + push * 0.5 * (1 - math.cos(2 * math.pi * t / 4))
+            c.translate(540, 960)
+            c.scale(s, s)
+            c.translate(-540, -960)
         draw(c, t, total)
+        c.restore()
         pipe.write(cv.frame_bytes())
     pipe.close()
 
@@ -280,6 +298,7 @@ def _find_sfx(sid):
 
 
 def real_mix(voice, music_path, music_start, events, total, out_wav, music_gain=0.42, duck=0.55):
+    """music_gain=None or "auto": music RMS set 12 dB under the voice RMS (measured, not listened)."""
     n = int(total * SR)
     buf = np.zeros(n, dtype=np.float32)
     m = _load_audio(music_path)
@@ -291,6 +310,11 @@ def real_mix(voice, music_path, music_start, events, total, out_wav, music_gain=
     seg[-fo:] *= np.linspace(1, 0, fo)
     v = np.zeros(n, dtype=np.float32)
     v[:len(voice)] = voice[:n]
+    if music_gain is None or music_gain == "auto":
+        vv, mr = v[np.abs(v) > 0.01], float(np.sqrt(np.mean(seg ** 2)))
+        if len(vv) == 0 or mr < 1e-6:
+            raise ValueError("music_gain auto: no voice or silent music")
+        music_gain = float(np.sqrt(np.mean(vv ** 2))) * 10 ** (-12 / 20) / mr
     env = np.convolve(np.abs(v), np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
     env = np.clip(env / 0.10, 0, 1)
     seg = seg * (1 - duck * env).astype(np.float32) * music_gain
