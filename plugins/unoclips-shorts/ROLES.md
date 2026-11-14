@@ -1,39 +1,45 @@
-# Équipe Shorts UNOCLIPS : version économe
+# Équipe Shorts UNOCLIPS : 3 agents qui travaillent en même temps
 
-Trois agents seulement, au lieu de huit. Chaque agent coûte son propre démarrage de contexte, donc moins d'agents = moins de tokens.
+Une phrase de l'utilisateur → plusieurs Shorts publiés. Mode d'emploi complet : skill `equipe-shorts` (`skills/equipe-shorts/SKILL.md`). Mise à jour du 14 nov. 2026 : l'agent `qualite` est remplacé par un contrôle intégré à `publication` (copie dans `archive/agents/qualite.md`) et un agent `analyste` est ajouté (voir « Ce qui a changé »).
 
 ```
-        DIRECTEUR (la session principale : scénario, décisions, présentation)
-                 /                  \
-        publication (haiku)     qualite (haiku)
-                 \                  /
-                 producteur (sonnet : image + son + montage)
+ DIRECTEUR (session principale) : lit la phrase, lance, relit, rend compte
+        |
+   analyste (sonnet) ──► fiche de format + N briefs
+                              |
+              producteur ×N en parallèle (sonnet, 3 au plus) ──► un MP4 chacun
+                              |
+              publication ×N (haiku), lancée dès qu'un MP4 est prêt ──► Short public
 ```
+
+| Agent | But unique | Fichier |
+|---|---|---|
+| `analyste` | Voir ce qui marche (chiffres + images), écrire la recette et les briefs | `agents/analyste.md` |
+| `producteur` | Fabriquer UN Short fini à partir d'un brief | `agents/producteur.md` |
+| `publication` | Contrôle mesuré indépendant, texte, upload, vérification | `agents/publication.md` |
+
+## Pourquoi ils travaillent vraiment en même temps
+- Un producteur par brief, chacun dans son dossier (`jobs/<job>/short-NN/`) : pas de collision de fichiers.
+- `publication` démarre sur le premier MP4 terminé pendant que les autres producteurs continuent.
+- L'analyste de la fournée suivante peut tourner pendant ce temps.
+- Aucun agent n'écrit dans un fichier partagé : les rapports reviennent au directeur.
 
 ## Règles
-- Le **scénario** reste dans la session principale : pas de sous-agent pour écrire 6 phrases.
-- Un seul sous-agent de production (image, son et montage ensemble) : il ne rechargera pas les fichiers en double.
-- `qualite` et `publication` tournent en parallèle, après la production.
-- **Personne ne publie sans l'accord écrit de l'utilisateur.**
+- On copie la **recette**, pas le contenu (voir le skill).
+- **Publication automatique autorisée par l'utilisateur** (14 nov. 2026) : public après contrôle réussi, sur la chaîne UNOCLIPS uniquement. Refus de publier si `qa.py` ne donne pas PASS.
+- Chaque agent a son modèle dans son fichier. Jamais Opus.
+- Rapports courts (5 à 10 lignes), jamais de copie de fichiers dans la conversation.
 
-## Déroulé
-1. Directeur : lignes validées (scénario inline).
-2. `producteur` : MP4 final.
-3. En parallèle : `qualite` (contrôle) et `publication` (titres et description).
-4. Directeur : présentation à l'utilisateur, puis upload en privé seulement après accord.
+## Modèles
+| Tâche | Modèle |
+|---|---|
+| Veille, fiche, briefs, scène de rendu, montage | Sonnet 5.5 |
+| Contrôle, titres, description, hashtags, upload | Haiku 5.5 |
+| Directeur | modèle de la session (Sonnet) |
+| Audit hebdomadaire du code (`ponytail-audit`, `ponytail-debt`, `ponytail-gain`) | Sonnet 5.5, une fois par semaine |
 
-## Router de modèles (économique, sans Opus)
-
-Par défaut : **Haiku 5.5**. Sonnet 5.5 seulement quand la tâche change du code ou demande du jugement créatif. Opus : jamais.
-
-| Tâche | Modèle | Règle |
-|---|---|---|
-| Contrôle qualité (son, images, sous-titres) | Haiku 5.5 | Toujours. |
-| Titres, description, hashtags | Haiku 5.5 | Toujours. |
-| Montage et mux (ffmpeg) | Haiku 5.5 | Toujours. |
-| Scénario (hook, lignes, fin) | Sonnet 5.5 | Une fois par vidéo, dans la session. |
-| Code de rendu (image, son) | Sonnet 5.5 | Seulement si le code change. |
-| Revue de code (`ponytail-review`) | Haiku 5.5 | Petits changements. Sonnet seulement pour une revue de plusieurs fichiers. |
-| Audit du dépôt (`ponytail-audit`) | Sonnet 5.5 | Une fois par semaine. |
-
-Le modèle de la session principale se change avec `/model`. Les agents gardent le modèle indiqué dans leur fichier.
+## Ce qui a changé le 14 nov. 2026
+- `qualite` (Haiku) → intégré à `publication`, avec `scripts/qa.py` (mesures réelles) au lieu d'une lecture.
+- `analyste` ajouté : la veille et la recette étaient demandées par l'utilisateur et n'avaient aucun agent.
+- `publication` publie (avant : jamais). Producteur : brief + QA obligatoire.
+- Enregistrement des agents : jonction `.claude/agents` du dossier Obsidian vers ce dossier (à vérifier après relance de la session).
