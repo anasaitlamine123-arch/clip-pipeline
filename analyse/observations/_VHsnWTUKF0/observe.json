@@ -1,0 +1,31 @@
+{
+ "id": "_VHsnWTUKF0",
+ "title": "How Slow Is the Speed of Light?",
+ "channel": "UNOCLIPS",
+ "duration_s": 35,
+ "views": 771,
+ "resolution": "480x854",
+ "cuts": 0,
+ "cuts_per_10s": 0.0,
+ "loudness_lufs": -14.0,
+ "loudness_range_lu": 1.0,
+ "sheet": "C:\\Users\\Anas Ait Lamine\\clip-pipeline\\analyse\\observations\\_VHsnWTUKF0\\sheet.png",
+ "frames": [
+  "C:\\Users\\Anas Ait Lamine\\clip-pipeline\\analyse\\observations\\_VHsnWTUKF0\\frame1.png",
+  "C:\\Users\\Anas Ait Lamine\\clip-pipeline\\analyse\\observations\\_VHsnWTUKF0\\frame2.png",
+  "C:\\Users\\Anas Ait Lamine\\clip-pipeline\\analyse\\observations\\_VHsnWTUKF0\\frame3.png"
+ ],
+ "captions": "429",
+ "wpm": null,
+ "hook": null,
+ "description": "Light is the fastest thing there is. Here is how long it really takes to get anywhere.\n\n- Moon: 1.3 seconds (average distance 384,400 km)\n- Sun: about 8 minutes 20 seconds\n- Neptune: about 4 hours\n- Voyager 1: will reach one light-day from Earth on November 18, 2026\n- Proxima Centauri: about 4.24 light-years\n- At Voyager's speed (about 17.3 km/s): over 73,000 years\n\nSources: NASA, science.nasa.gov (Voyager 1: what is a light-day) and imagine.gsfc.nasa.gov (nearest star).\n\nMusic: \"Mesmerizing Gal",
+ "tags": [
+  "NASA",
+  "Proxima Centauri",
+  "Voyager 1",
+  "how slow is light",
+  "light day",
+  "space facts",
+  "speed of light"
+ ]
+}

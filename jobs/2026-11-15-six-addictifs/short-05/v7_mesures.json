@@ -1,0 +1,80 @@
+{
+ "video": "jobs\\2026-11-15-six-addictifs\\short-05\\v7.mp4",
+ "duration_s": 22.033333,
+ "frames": [
+  {
+   "t": 0.1,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_00.10.png"
+  },
+  {
+   "t": 1.0,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_01.00.png"
+  },
+  {
+   "t": 2.0,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_02.00.png"
+  },
+  {
+   "t": 5.51,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_05.51.png"
+  },
+  {
+   "t": 11.02,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_11.02.png"
+  },
+  {
+   "t": 16.52,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_16.52.png"
+  },
+  {
+   "t": 20.93,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_20.93.png"
+  },
+  {
+   "t": 21.43,
+   "file": "jobs\\2026-11-15-six-addictifs\\short-05\\v7_mesures\\f_21.43.png"
+  }
+ ],
+ "cuts_s": [
+  2.5,
+  2.533333,
+  4.0,
+  4.033333,
+  6.133333,
+  6.166667,
+  8.966667,
+  9.0,
+  10.4,
+  10.433333,
+  13.733333,
+  13.766667,
+  16.0,
+  16.033333,
+  18.266667,
+  18.3
+ ],
+ "volume_per_5s": [
+  {
+   "from": 0,
+   "mean_db": -17.6
+  },
+  {
+   "from": 5,
+   "mean_db": -17.4
+  },
+  {
+   "from": 10,
+   "mean_db": -17.5
+  },
+  {
+   "from": 15,
+   "mean_db": -17.1
+  },
+  {
+   "from": 20,
+   "mean_db": -19.2
+  }
+ ],
+ "clipped_samples": 0,
+ "peak_db": -3.948276
+}

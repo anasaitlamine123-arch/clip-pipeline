@@ -39,6 +39,15 @@
 - Débit réel mesuré des trois Shorts : 160 à 181 mots/min (TEMPO 1,16 à 1,22) ; la durée cible prime sur le TEMPO du brief.
 - Publiés : What If Everest (`lN8Mu5sic10`), All of Earth's Water (`T5hR0nq2Uy0`), How Slow Is the Speed of Light (`_VHsnWTUKF0`). Rien n'a été écouté.
 
+## Ce qui a coûté cher (lot « trois concepts », 14 nov. 2026)
+- Trois tours de révision au lieu d'un : titre hors zone de sécurité (x > 940) et flèche à 2 px de la limite ont été vus seulement au contrôle final. Correction : vérifier la zone de sécurité dans chaque scène dès la v1 (x ≤ 940, bas ≤ 1600), pas en fin de chaîne.
+- Jauge affichée pendant sa descente (12,5 kPa au lieu de 6,3 kPa dans le script). Correction : n'afficher que la valeur finale, ou un saut net.
+- Copie vers `renders/` refusée par le classificateur de permissions pour un sous-agent. Correction : le directeur copie les finaux ; le sous-agent écrit seulement son chemin dans `final.txt`.
+- Tokens des sous-agents mesurés dans leurs rapports : analyste ≈ 84 k, producteur v1 ≈ 100 à 110 k, révision ≈ 50 à 60 k, verification ≈ 45 à 65 k, utilisateur ≈ 57 à 65 k. Correction : pour un Short de 25 s, viser une seule révision et une passe de contrôle ; le reste est du coût.
+- TEMPO calé à l'aveugle : 1,08 donnait 28 à 29 s pour 25 s visées. Correction : calculer le TEMPO à partir de la durée mesurée du premier rendu (23,7 s de voix pour 82 mots dans le Short Terre).
+- Veille « style addictif » : compteur de coupes sous-compté (0 coupe sur un Short qui change toutes les 2 à 4 s) ; à corriger avant de se fier aux « coupes par 10 s ». Sous-titres YouTube en 429 : une seule passe espacée.
+- Publication refusée pour quota (uploadLimitExceeded) : rien à faire avant le lendemain ; prévoir la publication en tâche planifiée et l'annoncer.
+
 ## Temps mesurés
 - `veille.py` (3 hashtags, 24 vidéos, captions) : 21 s. `observe.py` : 5 s. `qa.py` : quelques secondes.
 - Rendu d'une scène What If de 20 s : 15 à 40 s (le dessin image par image est le goulot).

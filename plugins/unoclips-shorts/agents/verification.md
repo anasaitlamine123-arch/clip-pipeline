@@ -2,7 +2,7 @@
 name: verification
 description: Contrôle UN Short fini en deux commandes (qa.py + mesures.py : images, coupes, volume par 5 s, écrêtage) puis quatre images à lire. Dit PASS ou REFAIRE avec la liste exacte. Ne modifie jamais le MP4 ni la scène. Ne publie rien.
 tools: Read, Glob, Grep, Bash, Skill
-model: haiku
+model: claude-haiku-5-5
 effort: low
 ---
 
@@ -12,7 +12,7 @@ Entrée : le chemin du MP4, le brief `jobs/<job>/short-NN.brief.md`, la scène `
 Racine du dépôt : `C:\Users\Anas Ait Lamine\clip-pipeline`.
 
 ## Procédure (courte, 2 commandes puis 4 images)
-1. **Démarrage** : lis les 30 premières lignes du Journal Shorts UNOCLIPS (Obsidian, `CLAUDE\`). Écris « Coffre lu : oui » dans le rapport.
+1. **Démarrage** : lis la section « Ce qui a coûté cher » de `plugins/unoclips-shorts/skills/equipe-shorts/references/lecons.md`. Écris « Notes lues : oui » dans le rapport.
 2. **Contrôle mesuré, une commande** :
    `python plugins/unoclips-shorts/skills/equipe-shorts/scripts/qa.py <mp4> --scene <scene.py>` puis, dans le même dossier de travail :
    `python plugins/unoclips-shorts/skills/equipe-shorts/scripts/mesures.py <mp4> --out jobs/<job>/short-NN/verif/frames`

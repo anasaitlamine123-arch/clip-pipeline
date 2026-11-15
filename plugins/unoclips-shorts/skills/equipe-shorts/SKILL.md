@@ -10,18 +10,33 @@ Tu es le **directeur** (la session principale). Tu ne fais ni la veille, ni le r
 ## L'équipe (fichiers : `plugins/unoclips-shorts/agents/`)
 | Agent | Modèle | But unique | Reçoit | Rend |
 |---|---|---|---|---|
-| `analyste` | haiku (effort high) | Voir ce qui marche, en tirer la **recette** et écrire les briefs | thème, N | `analyse/fiches/<date>_<niche>.md` + `jobs/<job>/short-NN.brief.md` |
-| `producteur` | sonnet | Fabriquer UN Short fini à partir d'un brief | un brief | MP4 dans `renders/` |
+| `analyste` | haiku ou sonnet, selon la difficulté (effort high) | Voir ce qui marche, en tirer la **recette** et écrire les briefs | thème, N | `analyse/fiches/<date>_<niche>.md` + `jobs/<job>/short-NN.brief.md` |
+| `producteur` | haiku ou sonnet, selon la difficulté | Fabriquer UN Short fini à partir d'un brief | un brief | MP4 dans `renders/` |
 | `verification` | voir `agents/verification.md` | Contrôle mesuré du MP4 (`qa.py`, images, son), relecture du code (`ponytail-review`) | un MP4 + son brief | `jobs/<job>/short-NN/verif/rapport.md` avec `Verdict : PASS` ou `Verdict : REFAIRE` + liste numérotée |
 | `utilisateur` | voir `agents/utilisateur.md` | Regarder le Short comme un spectateur : Hook /5, Fin /5, ce qui est bien et pourquoi (dont le CTA), 3 corrections au plus (`## Pour le producteur`) | un MP4 + son brief | `jobs/<job>/short-NN/user/rapport.md` |
 | `publication` | haiku | Métadonnées, upload, vérification en ligne | un MP4 déjà validé + son brief | URL publique ou refus motivé |
 
-Jamais Opus ni Fable (règle de l'utilisateur). Si une étape Haiku échoue une fois, la refaire en Sonnet.
+### Choix du modèle et de l'effort : une plage par agent (règle de l'utilisateur, 14 nov. 2026)
+Le directeur choisit le modèle et l'effort à chaque lancement, via les paramètres `model` et `effort`, à l'intérieur de la plage de l'agent. Le plafond est fixe : **jamais Opus ni Fable**.
+
+| Agent | Plage | Facile | Difficile |
+|---|---|---|---|
+| `producteur` | haiku → sonnet | haiku, effort low–medium | sonnet, effort high (maximum) |
+| `analyste` | haiku low → haiku high | haiku, effort low | haiku, effort high |
+| `verification` | haiku low → haiku high | haiku, effort low | haiku, effort high |
+| `publication` | haiku facile → haiku moyen | haiku, effort low | haiku, effort medium (maximum) |
+| `utilisateur` | haiku low → haiku high | haiku, effort low | haiku, effort high |
+| `chef` | haiku low | haiku, effort low | haiku, effort low |
+
+- **Facile** : tâche mécanique et vérifiable, déjà cadrée (copier, mesurer, lister, formater, réglage connu, titre et description tirés du brief).
+- **Difficile** : jugement ou construction (scène nouvelle, défaut visuel à diagnostiquer, hook ou structure à choisir, fiche de recette nouvelle, révision après deux avis).
+- **Escalade** : si une tâche échoue une fois au niveau facile, la relancer au niveau supérieur de sa plage ; le producteur passe de haiku à sonnet.
 
 ## Lire la phrase de l'utilisateur
 Défauts si non précisé : **N = 3**, **mode** `code` (vidéos originales générées par le moteur `whatif/`) ; `clip` si l'utilisateur donne une vidéo longue ou dit « clip ». **Publier : oui, en public après contrôle** (l'utilisateur a dit « tu les postes toi-même »). Sous-titres en anglais, réponses à l'utilisateur en français.
 
 ## Déroulé (le travail se chevauche)
+0. **Avant toute vidéo** : `python -m graphify update C:\Users\Anas Ait Lamine\clip-pipeline` (sans LLM), puis `python -m graphify query "<thème ou point de la vidéo>"` pour retrouver les notes utiles. Lire `references/lecons.md` (section « Ce qui a coûté cher »). Ne jamais relire le chat pour ça.
 1. `job = jobs/<AAAA-MM-JJ>-<slug>/` (créer le dossier). Une ligne à l'utilisateur : thème, N, mode.
 2. **Analyste** (une seule instance, en arrière-plan) : thème + N + job. Pendant qu'il travaille, ne fais rien de coûteux : vérifie seulement `my_channel` (la chaîne doit être `UCiqwtYd7L72hpsLVSa9NqIQ`).
 3. Quand il a fini : lis la fiche (30 s) et les briefs. Corrige seulement ce qui viole une règle dure (voir plus bas).
@@ -34,7 +49,10 @@ Défauts si non précisé : **N = 3**, **mode** `code` (vidéos originales gén�
    - e. `publication` : porte d'entrée de `publication.md` (PASS sur ce fichier), puis upload. Ne jamais publier une vidéo dont `verif/rapport.md` ne dit pas PASS.
    - Le rapport de l'utilisateur est lu et écrit dans le journal, mais il ne bloque pas la publication (choix du directeur : vitesse).
 6. Un refus de publication (id de chaîne, quota, métadonnées) revient au bon agent, une seule fois. **Deux échecs sur un Short : l'abandonner et le dire** à l'utilisateur.
-7. **Clôture** : un tableau court à l'utilisateur (Short, durée, URL, contrôle), puis le **rapport de fin de vidéo** : pourcentages de ressources (tokens par agent via `subagent_tokens`, « inconnu » si non mesurable), temps par étape (horodatages), qualité (qa.py, mesures.py, verdicts), et une solution pour la prochaine fois. Il va dans le journal Obsidian. Ligne dans `journal/sujets-realises.md` (fait par `publication`), entrée dans le journal Obsidian `CLAUDE/Journal Shorts UNOCLIPS.md`, et **mise à jour de ce skill** s'il y a une leçon (fichier `references/lecons.md`, une ligne par leçon + temps mesurés).
+7. **Clôture** : un tableau court à l'utilisateur (Short, durée, URL, contrôle), puis le **rapport de fin de vidéo** : pourcentages de ressources (tokens par agent via `subagent_tokens`, « inconnu » si non mesurable), temps par étape (horodatages), qualité (qa.py, mesures.py, verdicts), et une solution pour la prochaine fois. Ligne dans `journal/sujets-realises.md` (fait par `publication`), puis **la boucle de fin de lot** :
+   - a. **Graphify** : `python -m graphify update C:\Users\Anas Ait Lamine\clip-pipeline` (sans LLM), puis `python -m graphify query "<ce qui a coûté cher>"` pour retrouver les points déjà notés. Ne jamais relire le chat pour ça.
+   - b. **Notes du lot** : entrée datée dans `references/lecons.md` (Fait, Difficile, Solution, Non vérifié, rapport de fin de vidéo).
+   - c. **Ce skill** : dans `references/lecons.md`, ajouter sous « Ce qui a coûté cher » les trois points les plus lourds du lot (temps, tokens, tours de révision), chacun avec la correction à appliquer. Si un point revient deux fois, le corriger dans le script ou la fiche de l'agent, pas seulement le noter.
 
 Prompt à donner à un agent : le chemin de son brief ou du job et rien d'autre. Il lit sa fiche d'agent et les références. Ne recopie jamais de fichiers dans le prompt.
 

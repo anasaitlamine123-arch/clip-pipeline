@@ -1,0 +1,13 @@
+- **Estimation** : mesuré (durée 30,0 s, 1080×1920, 60 i/s, −14,7 LUFS intégré, true peak −3,8 dBFS, compteur et sous-titres relevés sur planches à 1 image/s) ; estimé (lisibilité, ennui, rétention) ; personne n'a écouté le son.
+- **Rétention** : je reste jusqu'à 25 s (la carte « Time stopped. He didn't. ») ; je swipe probablement entre 4 s et 9 s, avec un risque fort entre 24 s et 30 s.
+- **Hook** (0 à 3 s) : 4/5. **Bien** : le titre « WHAT IF TIME STOPPED... » est lisible en 1 s, la question « but you weren't alone? » ouvre une boucle, et le compteur (22 m, 21 m) bouge dès 0 s ; **pourquoi** : une question qui promet une suite donne une raison de rester, et le mouvement dit que la scène est vivante.
+- **Ennui** : 0:04 à 0:09 : même rue, même angle, le compteur reste à 20 m pendant environ 6 s, et le sous-titre blanc passe sur les bandes lavande ; rien de neuf à voir pendant « Rain hangs ».
+- **Ennui** : 0:24 à 0:30 : gros plan sombre et flou sans sous-titre entre le choc (23,9 s) et la carte (25,5 s), puis l'image reste fixe pendant environ 4 s ; rien ne bouge.
+- **Fin / CTA** : 4/5. **Bien** : « WOULD YOU HAVE RUN? » en jaune gras, lisible à 270 px comme en plein format ; **pourquoi** : c'est une question personnelle, donc une raison de commenter, et la chute « Time stopped. He didn't. » juste avant donne son sens. Le CTA n'est pas un ordre explicite (« commente ») ; la question est dite à 26,0 s d'après le mix (non entendu).
+- **Son** : −14,7 LUFS intégré (0,7 dB sous la cible −14), true peak −3,8 dBFS, plage 3,5 LU ; voix perdue ou non : non mesurable (pas de pistes séparées dans le MP4) ; le mix est en gain musique auto et ducking 0,55 sous la voix, donc je n'ai aucune mesure qui dise qu'elle se perd ; à écouter.
+- **Décision** : OK (Hook 4/5, Fin 4/5 : aucun seuil de REFAIRE atteint).
+
+## Pour le producteur
+1. **0:23 à 0:24** : le compteur passe de 1 m à 2 m, la distance remonte. Correction : ne jamais afficher une valeur plus haute que la précédente (`remotion/src/timestop/TimeStopV3.jsx`, L415 : afficher le minimum déjà atteint) ; la cause dans la trajectoire de la caméra (`camAt`) n'est pas vérifiée.
+2. **0:10 à 0:13** : « Then you see him » : le personnage est à peine visible (quelques pixels à l'horizon). Correction : à 10,0 s, placer la silhouette au centre de la rue, à au moins 40 px de haut sur une planche 270×480 (environ 1/12 de l'écran), avec un léger halo.
+3. **0:24 à 0:30** : gros plan sombre puis image figée. Correction : reculer la caméra à 24,0 s pour montrer la silhouette entière dans la rue, et ajouter un léger zoom sur la carte finale (par exemple 1,00 à 1,04 sur 4,5 s).

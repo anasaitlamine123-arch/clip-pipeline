@@ -1,0 +1,67 @@
+{
+ "video": "renders\\2026-11-15_gravity_off_02_v2.mp4",
+ "duration_s": 27.0,
+ "frames": [
+  {
+   "t": 0.1,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_00.10.png"
+  },
+  {
+   "t": 1.0,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_01.00.png"
+  },
+  {
+   "t": 2.0,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_02.00.png"
+  },
+  {
+   "t": 6.75,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_06.75.png"
+  },
+  {
+   "t": 13.5,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_13.50.png"
+  },
+  {
+   "t": 20.25,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_20.25.png"
+  },
+  {
+   "t": 25.65,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_25.65.png"
+  },
+  {
+   "t": 26.4,
+   "file": "jobs\\2026-11-15-deux-concepts\\short-02\\verif\\v2\\frames\\f_26.40.png"
+  }
+ ],
+ "cuts_s": [],
+ "volume_per_5s": [
+  {
+   "from": 0,
+   "mean_db": -16.5
+  },
+  {
+   "from": 5,
+   "mean_db": -16.5
+  },
+  {
+   "from": 10,
+   "mean_db": -16.9
+  },
+  {
+   "from": 15,
+   "mean_db": -16.9
+  },
+  {
+   "from": 20,
+   "mean_db": -17.6
+  },
+  {
+   "from": 25,
+   "mean_db": -24.4
+  }
+ ],
+ "clipped_samples": 0,
+ "peak_db": -3.833971
+}

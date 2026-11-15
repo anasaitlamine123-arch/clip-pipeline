@@ -1,0 +1,63 @@
+{
+ "video": "jobs\\2026-11-14-trois-concepts\\short-03\\iss_v3.mp4",
+ "duration_s": 25.966667,
+ "frames": [
+  {
+   "t": 0.1,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_00.10.png"
+  },
+  {
+   "t": 1.0,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_01.00.png"
+  },
+  {
+   "t": 2.0,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_02.00.png"
+  },
+  {
+   "t": 6.49,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_06.49.png"
+  },
+  {
+   "t": 12.98,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_12.98.png"
+  },
+  {
+   "t": 19.48,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_19.48.png"
+  },
+  {
+   "t": 24.67,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_24.67.png"
+  },
+  {
+   "t": 25.37,
+   "file": "jobs\\2026-11-14-trois-concepts\\short-03\\verif\\frames_v3\\f_25.37.png"
+  }
+ ],
+ "cuts_s": [],
+ "volume_per_5s": [
+  {
+   "from": 0,
+   "mean_db": -17.0
+  },
+  {
+   "from": 5,
+   "mean_db": -17.4
+  },
+  {
+   "from": 10,
+   "mean_db": -17.3
+  },
+  {
+   "from": 15,
+   "mean_db": -16.6
+  },
+  {
+   "from": 20,
+   "mean_db": -17.1
+  }
+ ],
+ "clipped_samples": 0,
+ "peak_db": -3.854136
+}

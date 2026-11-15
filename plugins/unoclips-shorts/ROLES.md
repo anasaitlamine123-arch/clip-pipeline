@@ -37,13 +37,15 @@ Une phrase de l'utilisateur → plusieurs Shorts publiés. Mode d'emploi complet
 - Rapports courts (5 à 10 lignes), jamais de copie de fichiers dans la conversation.
 
 ## Modèles
-| Tâche | Modèle |
+Règle : le directeur choisit le modèle et l'effort à chaque lancement (paramètres `model` et `effort`), dans la plage de l'agent selon la difficulté de la tâche. Jamais Opus ni Fable. Détail dans `skills/equipe-shorts/SKILL.md`.
+
+| Tâche | Plage (facile → difficile) |
 |---|---|
-| Scène de rendu, montage (`producteur`) | Sonnet 5.5, effort high |
-| Veille, fiche, briefs (`analyste`) | Haiku 5.5, effort high |
-| Mesures et liste à refaire (`verification`) | Haiku 5.5, effort low |
-| Regard de spectateur (`utilisateur`) | Haiku 5.5, effort high |
-| Contrôle, titres, description, hashtags, upload (`publication`) | Haiku 5.5, effort low |
+| Scène de rendu, montage (`producteur`) | Haiku 5.5 (effort low–medium) → Sonnet 5.5 (effort high) |
+| Veille, fiche, briefs (`analyste`) | Haiku 5.5 effort low → Haiku 5.5 effort high |
+| Mesures et liste à refaire (`verification`) | Haiku 5.5 effort low → Haiku 5.5 effort high |
+| Regard de spectateur (`utilisateur`) | Haiku 5.5 effort low → Haiku 5.5 effort high |
+| Contrôle, titres, description, hashtags, upload (`publication`) | Haiku 5.5 effort low → Haiku 5.5 effort medium |
 | Directeur | modèle de la session (Sonnet) |
 | Audit hebdomadaire du code (`ponytail-audit`, `ponytail-debt`, `ponytail-gain`) | Sonnet 5.5, une fois par semaine |
 
@@ -51,4 +53,4 @@ Une phrase de l'utilisateur → plusieurs Shorts publiés. Mode d'emploi complet
 - `qualite` (Haiku) → intégré à `publication`, avec `scripts/qa.py` (mesures réelles) au lieu d'une lecture.
 - `analyste` ajouté : la veille et la recette étaient demandées par l'utilisateur et n'avaient aucun agent.
 - `publication` publie (avant : jamais). Producteur : brief + QA obligatoire.
-- Enregistrement des agents : jonction `.claude/agents` du dossier Obsidian vers ce dossier (à vérifier après relance de la session).
+- Enregistrement des agents : jonction `.claude/agents` vers ce dossier (à vérifier après relance de la session).

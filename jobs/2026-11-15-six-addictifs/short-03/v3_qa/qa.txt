@@ -1,0 +1,15 @@
+planche d'images : jobs\2026-11-15-six-addictifs\short-03\v3_qa\sheet.png
+PASS  format 9:16 1080x1920  1080x1920
+PASS  fps 24-60  30
+PASS  video H.264  h264
+PASS  durée <= 60s  22.0s
+PASS  piste audio présente  
+PASS  audio AAC stéréo 48 kHz  aac 48000 Hz 2 ch
+PASS  loudness -14 LUFS +/-1  -14.2 LUFS (LRA 2.9)
+PASS  true peak <= -1 dBTP  -3.9 dBFS
+PASS  pas de silence > 0,8 s au milieu  ok
+PASS  première image non noire  
+PASS  plus long plan fixe <= 2s  0.0s
+PASS  part d'images fixes <= 0.45  0.00
+PASS  aucun bruitage interdit dans la scène  ok
+RESULT: PASS
