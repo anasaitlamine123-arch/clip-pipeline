@@ -91,8 +91,9 @@ export const FactorySilence = () => {
       <Caption lines={[
         { from: 20, to: 120, text: "Une explosion dans le vide." },
         { from: 120, to: 240, text: "Le son a besoin d'un milieu." },
-        { from: 240, to: 360, text: "Air, eau, métal. Le vide n'en a pas." },
-        { from: 360, to: 450, text: "Personne ne t'entend crier." },
+        { from: 240, to: 330, text: "Air, eau, métal. Le vide n'en a pas." },
+        { from: 330, to: 420, text: "Pourtant, les astronautes se parlent." },
+        { from: 420, to: 540, text: "Ils se touchent le casque : le son passe par la matière." },
       ]} />
     </AbsoluteFill>
   );

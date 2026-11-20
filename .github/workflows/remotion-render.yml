@@ -53,6 +53,7 @@ jobs:
         run: |
           mkdir -p out/frames
           for t in 1 6 12; do ffmpeg -v error -y -ss $t -i "out/$COMP.mp4" -frames:v 1 -vf scale=540:-1 "out/frames/${COMP}_t${t}s.png"; done
+          ffmpeg -v error -y -ss 6 -i "out/$COMP.mp4" -frames:v 1 "out/frames/${COMP}_thumbnail_1080x1920.png"
           ls -la out/frames
       - uses: actions/upload-artifact@v4
         with:

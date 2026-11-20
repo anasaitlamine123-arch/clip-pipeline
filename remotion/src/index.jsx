@@ -23,7 +23,7 @@ const Root = () => (
   <>
     <Composition id="Test" component={Test} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="FactoryBanana" component={FactoryBanana} durationInFrames={540} fps={30} width={1080} height={1920} />
-    <Composition id="FactorySilence" component={FactorySilence} durationInFrames={450} fps={30} width={1080} height={1920} />
+    <Composition id="FactorySilence" component={FactorySilence} durationInFrames={540} fps={30} width={1080} height={1920} />
     <Composition id="FactoryUpsideDown" component={FactoryUpsideDown} durationInFrames={480} fps={30} width={1080} height={1920} />
     <Composition id="TestShort" component={TestShort} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="TimeStop" component={TimeStop} durationInFrames={1800} fps={60} width={1080} height={1920} />
