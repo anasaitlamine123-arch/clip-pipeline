@@ -1,0 +1,7 @@
+{
+  "max_parallel_channels": 5,
+  "max_videos_per_channel": 10,
+  "max_clips_per_source": 3,
+  "max_retries": 2,
+  "timeout_seconds": 120
+}
