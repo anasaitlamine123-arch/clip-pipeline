@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, registerRoot, useCurrentFrame, AbsoluteFill } from "remotion";
 
 import { TestShort } from "./TestShort.jsx";
+import { FactoryBanana, FactorySilence, FactoryUpsideDown } from "./factory/Batch002.jsx";
 import { TimeStop } from "./timestop/TimeStop.jsx";
 import { TimeStopV2 } from "./timestop/TimeStopV2.jsx";
 import { GravityOff } from "./gravity/GravityOff.jsx";
@@ -21,6 +22,9 @@ const Test = () => {
 const Root = () => (
   <>
     <Composition id="Test" component={Test} durationInFrames={60} fps={30} width={1080} height={1920} />
+    <Composition id="FactoryBanana" component={FactoryBanana} durationInFrames={540} fps={30} width={1080} height={1920} />
+    <Composition id="FactorySilence" component={FactorySilence} durationInFrames={540} fps={30} width={1080} height={1920} />
+    <Composition id="FactoryUpsideDown" component={FactoryUpsideDown} durationInFrames={480} fps={30} width={1080} height={1920} />
     <Composition id="TestShort" component={TestShort} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="TimeStop" component={TimeStop} durationInFrames={1800} fps={60} width={1080} height={1920} />
     <Composition id="TimeStopV2" component={TimeStopV2} durationInFrames={1800} fps={60} width={1080} height={1920} />
