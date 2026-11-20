@@ -7,6 +7,8 @@ import { useCurrentFrame, interpolate, AbsoluteFill, Audio, staticFile, spring, 
 const BG = "#0b1020";
 const YELLOW = "#ffd400";
 const WHITE = "#ffffff";
+// Impact is not installed on the Linux render runner: use a bold sans that is.
+const FONT = "'Liberation Sans', 'DejaVu Sans', Arial, sans-serif";
 
 const fade = (frame, from, to) =>
   interpolate(frame, [from, from + 8, to - 8, to], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -17,7 +19,7 @@ const Caption = ({ lines }) => {
   const active = lines.find((l) => frame >= l.from && frame < l.to);
   if (!active) return null;
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1180, textAlign: "center", fontFamily: "Impact", fontSize: 92, color: WHITE, lineHeight: 1.05, textShadow: "0 6px 0 #000", opacity: fade(frame, active.from, active.to) }}>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1180, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: WHITE, lineHeight: 1.05, textShadow: "0 6px 0 #000", opacity: fade(frame, active.from, active.to) }}>
       {active.text}
     </div>
   );
@@ -29,7 +31,7 @@ const Title = ({ text }) => {
   const { fps } = useVideoConfig();
   const s = spring({ frame, fps, config: { damping: 12 } });
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 160, textAlign: "center", fontFamily: "Impact", fontSize: 84, color: YELLOW, transform: `scale(${0.8 + 0.2 * s})`, opacity: s, lineHeight: 1.05 }}>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 160, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 84, color: YELLOW, transform: `scale(${0.8 + 0.2 * s})`, opacity: s, lineHeight: 1.05 }}>
       {text}
     </div>
   );
@@ -53,9 +55,9 @@ export const FactoryBanana = () => {
       <Zoom dur={540}>
         <Audio src={staticFile("audio/tone-ding-high.wav")} startFrom={0} />
         <Title text="TA BANANE EST RADIOACTIVE" />
-        <div style={{ position: "absolute", top: 480, width: "100%", textAlign: "center", fontSize: 420, transform: `scale(${Math.max(0, pop)})` }}>🍌</div>
+        <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontSize: 420, transform: `scale(${Math.max(0, pop)})` }}>🍌</div>
         {frame >= 300 && (
-          <div style={{ position: "absolute", top: 900, width: "100%", textAlign: "center", fontFamily: "Impact", fontSize: 150, color: YELLOW }}>
+          <div style={{ position: "absolute", top: 960, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, color: YELLOW }}>
             {count} Bq
           </div>
         )}
@@ -82,7 +84,7 @@ export const FactorySilence = () => {
       <Title text="DANS L'ESPACE, PAS DE SON" />
       <div style={{ position: "absolute", top: 960 - ring / 2, left: 540 - ring / 2, width: ring, height: ring, borderRadius: "50%", border: "10px solid " + YELLOW, opacity: ringOp }} />
       {frame > 120 && (
-        <div style={{ position: "absolute", top: 900, width: "100%", textAlign: "center", fontFamily: "Impact", fontSize: 140, color: WHITE, opacity: interpolate(frame, [120, 150], [0, 1], { extrapolateRight: "clamp" }) }}>
+        <div style={{ position: "absolute", top: 900, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 140, color: WHITE, opacity: interpolate(frame, [120, 150], [0, 1], { extrapolateRight: "clamp" }) }}>
           0 dB
         </div>
       )}
@@ -104,7 +106,7 @@ export const FactoryUpsideDown = () => {
     <AbsoluteFill style={{ background: BG }}>
       <Sequence from={230}><Audio src={staticFile("audio/whoosh-medium-hard.wav")} /></Sequence>
       <Title text="TON CERVEAU REMET LE MONDE À L'ENDROIT" />
-      <div style={{ position: "absolute", top: 760, width: "100%", textAlign: "center", fontFamily: "Impact", fontSize: 200, color: WHITE, transform: `rotate(${flip}deg)` }}>
+      <div style={{ position: "absolute", top: 760, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 200, color: WHITE, transform: `rotate(${flip}deg)` }}>
         MONDE
       </div>
       <Caption lines={[
