@@ -1,0 +1,45 @@
+{
+  "_comment": "Une entrée par chaîne. Remplacer un placeholder : mettre channel_id (format UC...), name, enabled true. Aucun ID n'est inventé ici.",
+  "channels": [
+    {
+      "key": "channel_01",
+      "name": "UNOCLIPS",
+      "platform": "youtube",
+      "channel_id": "UCiqwtYd7L72hpsLVSa9NqIQ",
+      "ownership": "USER_OWNED",
+      "enabled": true
+    },
+    {
+      "key": "channel_02",
+      "name": "PLACEHOLDER - à remplacer",
+      "platform": "youtube",
+      "channel_id": null,
+      "ownership": "UNKNOWN",
+      "enabled": false
+    },
+    {
+      "key": "channel_03",
+      "name": "PLACEHOLDER - à remplacer",
+      "platform": "youtube",
+      "channel_id": null,
+      "ownership": "UNKNOWN",
+      "enabled": false
+    },
+    {
+      "key": "channel_04",
+      "name": "PLACEHOLDER - à remplacer",
+      "platform": "youtube",
+      "channel_id": null,
+      "ownership": "UNKNOWN",
+      "enabled": false
+    },
+    {
+      "key": "channel_05",
+      "name": "PLACEHOLDER - à remplacer",
+      "platform": "youtube",
+      "channel_id": null,
+      "ownership": "UNKNOWN",
+      "enabled": false
+    }
+  ]
+}

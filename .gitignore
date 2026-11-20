@@ -27,3 +27,6 @@ __pycache__/
 # Remotion : dépendances et sorties de test
 remotion/node_modules/
 remotion/out/
+
+# Factory : historique et rapports de run (locaux)
+queue/
