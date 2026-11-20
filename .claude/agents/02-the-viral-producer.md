@@ -23,3 +23,7 @@ Up to five title angles, one chosen. Accurate, no misleading clickbait. Cover: o
 
 ## Output
 One file per approved video: `queue/briefs/<candidate_id>.json`, with: final hook, source edit instructions or script, structure, duration target, emotional direction, visual direction, music direction, SFX suggestions, subtitle style, timeline with timestamps, camera notes, ending, metadata direction. No vague instructions such as "make it viral".
+## Skills (use only when needed)
+- `yt-script`: hook scoring and script structure.
+- `yt-package`: titles and packaging.
+- `yt-seo`: descriptions and search terms.

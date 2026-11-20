@@ -23,3 +23,10 @@ Check duration, resolution, aspect ratio, black frames, corrupted sections, subt
 
 ## Output
 `renders/<candidate_id>.mp4` plus `renders/<candidate_id>.report.json`: duration, resolution, status, QA results, music and SFX sources with licences, cover asset if any, ready flag. The MP4 is an artifact, not a git commit.
+## Skills (use only when needed)
+- `yt-edit`: edit plan and dead-air removal.
+- `yt-shorts`: Shorts extraction and framing.
+- `motion-design-principles`: animation timing and captions.
+- `verification-before-completion`: check every render before reporting.
+- `systematic-debugging`: when a render or step fails.
+- `test-driven-development`: for new scripts with logic.
