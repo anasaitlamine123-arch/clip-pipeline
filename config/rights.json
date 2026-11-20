@@ -1,9 +1,15 @@
 {
-  "version": 1,
+  "version": 2,
   "policy": {
-    "research": "public metadata and analysis only; no download, no republish",
-    "production_allowed_when": ["owner_upload", "license_verified_for_edit_redistribution_and_monetization", "written_permission_covers_edit_shorts_and_publication"],
-    "unverified_rights": "exclude_from_production_only; research continues"
+    "evaluation": "per source; no blanket ban on third-party creators",
+    "unknown_rights": "a source without a record is UNKNOWN: metadata research only (no download, no extraction, no analysis of media)",
+    "empty_registry": "means rights are unknown for every source, never authorized",
+    "operations": ["metadata_research", "viewing", "downloading", "private_analysis", "extracting_clips", "editing_transforming", "public_redistribution", "commercial_use"],
+    "independence": "a grant for one operation never implies another (downloading does not imply publication or monetisation)",
+    "permission_values": ["granted", "denied", "unknown"],
+    "categories": ["USER_OWNED", "AUTHORIZED", "LICENSED", "PUBLIC_DOMAIN", "LEGAL_EXCEPTION", "UNKNOWN", "PROHIBITED"],
+    "platform_blockers": ["drm", "login_required", "paywall", "age_gate", "access_control_bypass"],
+    "fallback": "when downloading is denied, research continues on public metadata and the producer creates original replacement material"
   },
   "sources": []
 }

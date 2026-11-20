@@ -35,6 +35,20 @@ def main():
     ap.add_argument("--out")
     a = ap.parse_args()
 
+    # Rights gate: observing reads the video's frames and audio, so it needs a granted
+    # private_analysis permission for THIS source (config/rights.json). Unknown rights: refused,
+    # nothing is streamed; metadata research (veille.py) still runs.
+    root = repo_root()
+    sys.path.insert(0, str(root / "job-code" / "tools"))
+    import rights_gate
+    try:
+        registry = rights_gate.load_registry(root / "config" / "rights.json")
+    except rights_gate.RegistryError as ex:
+        sys.exit(f"observe refused: rights registry error: {ex}")
+    decision = rights_gate.check(registry, a.url, "private_analysis")
+    if not decision.allowed:
+        sys.exit(f"observe refused for {a.url}: {decision.reason}. Use metadata research only.")
+
     opts = {"quiet": True, "no_warnings": True, "skip_download": True, "logger": None,
             "format": "bv*[height<=1080]+ba/b[height<=1080]/b"}  # best quality: captions must be readable
     with yt_dlp.YoutubeDL(opts) as y:

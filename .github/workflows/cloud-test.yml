@@ -14,9 +14,7 @@ jobs:
           python3 -m pip install -q --upgrade yt-dlp
           ffmpeg -version | head -n 1
           yt-dlp --version
-      - name: Download a 30-second slice of a public video
-        run: |
-          mkdir -p probe && cd probe
-          yt-dlp --no-playlist --download-sections "*600-630" -f "b[height<=720][ext=mp4]/b[ext=mp4]" -o "slice.%(ext)s" "https://www.youtube.com/watch?v=XRJOAv_7qnY" || echo "DOWNLOAD FAILED"
-          ls -la
-          ffprobe -v error -show_entries format=duration -of default=nw=1 slice.* || true
+      # The former ungated download probe of a third-party video was removed. Rights are checked per source
+      # by job-code/tools/rights_gate.py; this job only runs the rights gate tests.
+      - name: Rights gate tests
+        run: python3 -m unittest discover -s job-code/tests -v
