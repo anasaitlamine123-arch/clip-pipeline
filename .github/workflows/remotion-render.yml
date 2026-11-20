@@ -36,12 +36,13 @@ jobs:
           ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,duration -show_entries format=duration -of json "out/$COMP.mp4" > probe.json
           cat probe.json
           python3 - <<'PY'
-          import json, sys
+          import json
           d = json.load(open("probe.json"))
           streams = d.get("streams", [])
           v = [s for s in streams if s.get("codec_type") == "video"]
           a = [s for s in streams if s.get("codec_type") == "audio"]
           assert v, "no video stream"
+          assert a, "no audio stream"
           w, h = v[0]["width"], v[0]["height"]
           assert (w, h) == (1080, 1920), f"expected 1080x1920, got {w}x{h}"
           dur = float(d["format"]["duration"])
