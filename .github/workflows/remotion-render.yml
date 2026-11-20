@@ -49,8 +49,18 @@ jobs:
           assert dur > 1, f"duration too short: {dur}"
           print(f"OK video {w}x{h} aspect {w/h:.4f} duration {dur:.2f}s audio_streams={len(a)}")
           PY
+      - name: Extract QC frames (cloud only)
+        run: |
+          mkdir -p out/frames
+          for t in 1 6 12; do ffmpeg -v error -y -ss $t -i "out/$COMP.mp4" -frames:v 1 -vf scale=540:-1 "out/frames/${COMP}_t${t}s.png"; done
+          ls -la out/frames
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.composition }}
           path: remotion/out/*.mp4
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-qc-frames
+          path: remotion/out/frames/*.png
           retention-days: 7
