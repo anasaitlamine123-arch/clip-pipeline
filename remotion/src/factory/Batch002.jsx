@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame, interpolate, AbsoluteFill, Audio, staticFile, spring, useVideoConfig } from "remotion";
+import { useCurrentFrame, interpolate, AbsoluteFill, Audio, staticFile, spring, useVideoConfig, Sequence } from "remotion";
 
 // FACTORY batch 002: three original Shorts. No third-party footage. Every fact is checkable
 // (see docs/batch-002-facts.md). Captions: large, lower-centre, no boxes. Title at top.
@@ -102,7 +102,7 @@ export const FactoryUpsideDown = () => {
   const flip = interpolate(frame, [240, 330], [0, 180], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: BG }}>
-      <Audio src={staticFile("audio/whoosh-medium-hard.wav")} startFrom={230} />
+      <Sequence from={230}><Audio src={staticFile("audio/whoosh-medium-hard.wav")} /></Sequence>
       <Title text="TON CERVEAU REMET LE MONDE À L'ENDROIT" />
       <div style={{ position: "absolute", top: 760, width: "100%", textAlign: "center", fontFamily: "Impact", fontSize: 200, color: WHITE, transform: `rotate(${flip}deg)` }}>
         MONDE
