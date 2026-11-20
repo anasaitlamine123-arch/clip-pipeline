@@ -33,3 +33,8 @@ One file per source: `queue/ideas/<source_id>.json`, a list of candidates in thi
 ```
 
 Values must come from the source, not from examples.
+## Skills (use only when needed)
+- `yt-viral`: viral concept research and swipe patterns.
+- `yt-retention`: retention analysis and drop-off diagnosis.
+- `shorts-format-codes`: Shorts format rules.
+- `token-optimization`: keep research and handoffs compact.

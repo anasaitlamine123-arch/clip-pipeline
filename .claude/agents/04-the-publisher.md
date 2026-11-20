@@ -19,3 +19,6 @@ You package and upload finished videos. You publish nothing to the public withou
 
 ## Output
 Append to `reports/publication/history.json`: video ID, URL, title, description, hashtags, date, privacy status, upload status. Report the result to the owner.
+## Skills (use only when needed)
+- `yt-seo`: final metadata check.
+- `verification-before-completion`: confirm the upload status before reporting success.
