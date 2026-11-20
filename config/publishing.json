@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mode": "private_only",
+  "channel": {"owner_confirmed": false, "channel_id": null},
+  "upload": {"initial_privacy": "private", "resumable": true, "duplicate_check": "sha256"},
+  "auto_public_publishing": {"authorized": false, "authorized_by": null, "authorized_at": null, "rules": []},
+  "schedule": {"enabled": false, "timezone": "Europe/Paris"},
+  "stop_conditions": ["uncertain_rights", "failed_quality_check", "account_authorization_mismatch", "unexpected_cost", "upload_verification_failed", "api_quota_exceeded"],
+  "history_file": "reports/publication/history.json"
+}

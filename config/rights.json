@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "policy": {
+    "research": "public metadata and analysis only; no download, no republish",
+    "production_allowed_when": ["owner_upload", "license_verified_for_edit_redistribution_and_monetization", "written_permission_covers_edit_shorts_and_publication"],
+    "unverified_rights": "exclude_from_production_only; research continues"
+  },
+  "sources": []
+}
